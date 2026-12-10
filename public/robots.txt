@@ -1,0 +1,7 @@
+# Seluruh halaman boleh diindeks.
+User-Agent: *
+Allow: /
+
+# Alamat peta situs, ditulis lengkap karena crawler membacanya dari akar
+# domain, bukan relatif terhadap berkas ini.
+Sitemap: https://ifanid.github.io/sitemap.xml

@@ -1,0 +1,447 @@
+/* Palet dan peran warna diambil apa adanya dari arah desain aplikasi Rout
+ * (rout/DESIGN.md): situs dan aplikasinya harus memakai satu identitas.
+ * Arah dialnya ENERGY 2 / RHYTHM 2 / MOTION 1.
+ *
+ * Satu kolom. Kepala tipis memikul merek dan navigasi, isi mengikuti. Tidak
+ * ada kolom samping: isinya sedikit, dan kolom samping hanya menghasilkan
+ * ruang kosong besar yang tidak menjelaskan apa pun.
+ *
+ * Cyan adalah satu-satunya aksen, dan hanya untuk tautan, penanda halaman
+ * aktif, serta cincin fokus. Kalau ia dipakai sebagai latar luas, ia berhenti
+ * jadi aksen dan halaman kehilangan satu-satunya penunjuk arah.
+ *
+ * Dua aturan yang dipegang supaya tata letaknya bisa diperiksa sebelum
+ * diunggah, karena mesin ini tidak punya peramban:
+ *
+ * 1. Tautan di dalam teks diatur lewat kelas .tautan, bukan lewat pemilih
+ *    a[href]. Pemilih a[href] spesifisitasnya lebih tinggi daripada kelas mana
+ *    pun, jadi ia diam-diam menimpa warna dan garis bawah .kartu dan
+ *    .nav__tautan. Versi sebelumnya salah karena itu.
+ *
+ * 2. Tidak ada clamp(), tidak ada minmax(), dan tidak ada gap pada flex.
+ *    Ketiganya tidak dihitung oleh perender yang dipakai memeriksa, jadi
+ *    hasil pemeriksaannya bohong. Ukuran huruf berubah lewat media query, dan
+ *    jarak antar tautan flex memakai margin.
+ *
+ * Nilai warna hanya ditulis di blok token ini. */
+
+:root {
+  /* Permukaan, dari yang paling gelap ke yang paling terang. */
+  --laut-dalam: #0a1220;
+  --hull: #14233a;
+  --ridge: #22344f;
+  --ridge-terang: #304564;
+
+  /* Teks: 17,45:1 dan 7,02:1 di atas latar, keduanya lolos AA. */
+  --foam: #f4f7fb;
+  --redup: #8fa0b5;
+
+  /* Aksen: 14,95:1 di atas latar. */
+  --cyan: #00ffff;
+
+  /* 1024 px. Lebih sempit dari kolom aplikasi supaya baris teks tidak
+   * melebar, tiga kartu tetap muat tanpa jadi terlalu kurus. */
+  --kolom: 64rem;
+  --ruang-tepi: 1.25rem;
+
+  /* Kartu 16 dp, kontrol 10 dp, dari tangga sudut arah desain. */
+  --sudut-kartu: 1rem;
+  --sudut-kontrol: 0.625rem;
+
+  --gerak: 140ms;
+}
+
+/* Di atas 480 px jarak tepi ikut naik, seperti di aplikasi. */
+@media (min-width: 30rem) {
+  :root {
+    --ruang-tepi: 2rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--foam);
+
+  /* Satu cahaya samar di atas halaman. Latar gelap rata terbaca seperti
+   * kotak kosong; cahaya ini memberi kedalaman tanpa menambah elemen. */
+  background-color: var(--laut-dalam);
+  background-image: radial-gradient(
+    60rem 28rem at 50% -14rem,
+    #16273f 0%,
+    rgba(22, 39, 63, 0) 72%
+  );
+
+  /* Nama, beberapa tautan, dan sedikit kalimat penjelas. Tidak ada alasan
+   * mengunduh font: huruf perangkat sudah dikenal pembacanya. */
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Satu kolom isi yang dipusatkan, dipakai kepala, isi, dan kaki halaman
+ * supaya ketiganya rata pada garis yang sama. */
+.kolom {
+  width: 100%;
+  max-width: var(--kolom);
+  margin-inline: auto;
+  padding-inline: var(--ruang-tepi);
+}
+
+/* ---------------------------------------------------------------- tautan */
+
+/* Tautan di dalam kalimat. Diberi garis bawah, bukan hanya warna, supaya
+ * sorotannya terbaca juga oleh yang tidak bisa membedakan warna. */
+.tautan {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.tautan:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Cincin fokus dipasang sekali untuk semua yang bisa ditekan. */
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------- rangka */
+
+.situs {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  /* dvh lebih dulu supaya kaki halaman tidak tertutup bilah alamat di HP,
+   * yang membuat tinggi viewport berubah saat digulir. */
+  min-height: 100dvh;
+}
+
+/* Isi mendorong kaki halaman ke dasar saat halamannya pendek. */
+.halaman {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------- kepala */
+
+.kepala {
+  border-bottom: 1px solid var(--ridge-terang);
+}
+
+.kepala__isi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+}
+
+.merek {
+  color: var(--foam);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.merek:hover {
+  color: var(--cyan);
+}
+
+/* 44px: ukuran terkecil yang masih nyaman dipakai jempol. Tingginya dari
+ * min-height, bukan dari huruf, supaya tetap besar walau teksnya kecil. */
+.merek,
+.nav__tautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav {
+  display: flex;
+}
+
+/* Jarak antar tautan dari margin, bukan gap: gap pada flex tidak dihitung
+ * perender pemeriksa. Margin pada tautan kedua membuat tepi kanannya tetap
+ * rata dengan tepi kolom isi. */
+.nav__tautan + .nav__tautan {
+  margin-left: 1.5rem;
+}
+
+.nav__tautan {
+  color: var(--redup);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.nav__tautan:hover {
+  color: var(--foam);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+/* Halaman yang sedang dibuka ditandai bergaris bawah dan beraksen. Atribut
+ * aria-current diisi Vue Router, jadi penandanya sekaligus terbaca pembaca
+ * layar, bukan cuma terlihat. */
+.nav__tautan[aria-current='page'] {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* -------------------------------------------------------------- pahlawan */
+
+.pahlawan {
+  padding-block: 3rem 2.75rem;
+}
+
+.pahlawan__avatar {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--ridge-terang);
+  border-radius: 50%;
+}
+
+@media (min-width: 40rem) {
+  .pahlawan__avatar {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+.pahlawan__nama {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 40rem) {
+  .pahlawan__nama {
+    font-size: 2.25rem;
+  }
+}
+
+.pahlawan__baris {
+  margin: 0.5rem 0 0;
+  color: var(--redup);
+}
+
+/* Dibatasi 36rem supaya barisnya tidak melebar dan mata tidak kehilangan
+ * tempat saat pindah ke baris berikutnya. */
+.pahlawan__ket {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+}
+
+.pahlawan__aksi {
+  margin: 1.5rem 0 0;
+}
+
+/* Tombol garis, bukan tombol berisi: satu aksen cyan sudah cukup jadi
+ * penunjuk, dan bidang cyan penuh akan menenggelamkan nama di atasnya.
+ *
+ * inline-block, bukan inline-flex: tingginya dari padding, bukan dari
+ * pemusatan flex, sehingga lebarnya pas mengikuti isi di semua perender. */
+.tombol {
+  display: inline-block;
+  padding: 0.6875rem 1.25rem;
+  border: 1px solid var(--ridge-terang);
+  border-radius: var(--sudut-kontrol);
+  color: var(--foam);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.tombol:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* --------------------------------------------------------------- proyek */
+
+.proyek {
+  padding-block: 0 4rem;
+}
+
+.proyek__judul {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+/* Jumlah kolom eksplisit per breakpoint, bukan auto-fill: hasilnya sama di
+ * semua peramban dan bisa diperiksa sebelum diunggah. */
+.kartu-daftar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .kartu-daftar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 68rem) {
+  .kartu-daftar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Isi kartu memakai tata letak blok biasa, bukan flex: di dalam kartu tidak
+ * ada satu pun hal yang perlu disejajarkan, dan blok biasa dihitung sama oleh
+ * semua perender. */
+.kartu {
+  display: block;
+  height: 100%;
+  padding: 1.25rem;
+  background: var(--hull);
+  border: 1px solid var(--ridge-terang);
+  border-radius: var(--sudut-kartu);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Seluruh kartu satu tautan, bukan cuma judulnya: di layar sentuh seluruh
+ * bidang jadi sasaran, dan hover hanya menyala di yang memang bisa ditekan. */
+.kartu:hover {
+  background: var(--ridge);
+  border-color: var(--cyan);
+}
+
+/* Ikon tiap proyek berasal dari repo masing-masing, jadi warna dan bentuknya
+ * tidak seragam. Kotak latar yang sama untuk semuanya membuat
+ * ketidakseragaman itu terbaca sebagai pilihan, bukan kecelakaan. */
+.kartu__ikon {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.3rem;
+  margin-bottom: 0.875rem;
+  background: var(--ridge);
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+
+.kartu__nama {
+  margin: 0;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.kartu:hover .kartu__nama {
+  color: var(--cyan);
+}
+
+.kartu__jenis {
+  margin: 0.25rem 0 0;
+  color: var(--redup);
+  font-size: 0.8125rem;
+}
+
+.kartu__ket {
+  margin: 0.75rem 0 0;
+  color: var(--redup);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ teks */
+
+/* Halaman teks dipersempit dan dirata kiri: baris panjang yang rata tengah
+ * sulit diikuti mata. */
+.kolom--teks {
+  max-width: 40rem;
+  padding-block: 3rem 4rem;
+}
+
+.judul {
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 40rem) {
+  .judul {
+    font-size: 2rem;
+  }
+}
+
+.kolom--teks > p {
+  margin: 0 0 1.75rem;
+}
+
+.kolom--teks > p:last-child {
+  margin-bottom: 0;
+}
+
+.fakta {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 2.25rem;
+  padding: 0;
+}
+
+.fakta > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.fakta dt {
+  min-width: 8rem;
+  color: var(--redup);
+}
+
+.fakta dd {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ kaki */
+
+.kaki {
+  border-top: 1px solid var(--ridge-terang);
+}
+
+.kaki__isi {
+  padding-block: 1.5rem;
+}
+
+.kaki p {
+  margin: 0;
+  color: var(--redup);
+  font-size: 0.875rem;
+}
+
+/* Gerak hanya pada perubahan warna, dan hanya kalau pembaca tidak meminta
+ * gerak dikurangi. MOTION 1 berarti situs ini tidak beranimasi sendiri. */
+@media (prefers-reduced-motion: no-preference) {
+  .tautan,
+  .merek,
+  .nav__tautan,
+  .tombol,
+  .kartu {
+    transition:
+      color var(--gerak) ease,
+      border-color var(--gerak) ease,
+      background-color var(--gerak) ease;
+  }
+}

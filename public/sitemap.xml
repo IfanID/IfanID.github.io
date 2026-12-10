@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Satu entri untuk tiap halaman. Halaman baru harus ditambahkan di sini
+     juga, atau ganti berkas ini dengan modul @nuxtjs/sitemap begitu
+     jumlahnya sudah banyak dan menulisnya satu per satu jadi merepotkan. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ifanid.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://ifanid.github.io/about</loc>
+  </url>
+</urlset>
