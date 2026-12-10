@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Kisi empat petak: karya jenis aplikasi. Tiga petak busa, satu petak
+       cyan di kanan bawah sebagai aksen, sama seperti mark ekstensi. -->
+  <rect x="14" y="14" width="44" height="44" rx="12" fill="#f4f7fb"/>
+  <rect x="70" y="14" width="44" height="44" rx="12" fill="#f4f7fb"/>
+  <rect x="14" y="70" width="44" height="44" rx="12" fill="#f4f7fb"/>
+  <rect x="70" y="70" width="44" height="44" rx="12" fill="#00ffff"/>
+</svg>

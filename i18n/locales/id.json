@@ -1,0 +1,226 @@
+{
+  "menu": {
+    "home": "Beranda",
+    "software": "Aplikasi",
+    "extensions": "Ekstensi",
+    "guides": "Panduan",
+    "blog": "Blog",
+    "faq": "Tanya jawab",
+    "about": "Tentang",
+    "privacy": "Kebijakan privasi",
+    "pages": "Halaman",
+    "contribute": "Kontribusi",
+    "donate": "Dukung",
+    "search": "Cari…"
+  },
+  "laci": {
+    "judul": "Menu",
+    "tutup": "Tutup menu",
+    "komunitas": "Ikut komunitas"
+  },
+  "tema": {
+    "judul": "Mode tema",
+    "tombol": "Ganti tema; tekan tahan untuk pilihan",
+    "terang": "Terang",
+    "gelap": "Gelap",
+    "otomatis": "Sistem (otomatis)"
+  },
+  "kepala": {
+    "gantiBahasa": "Ganti bahasa",
+    "bahasa": "Bahasa"
+  },
+  "cari": {
+    "judul": "Cari",
+    "ketik": "Cari aplikasi, ekstensi, atau panduan…",
+    "tutup": "Tutup pencarian",
+    "kosong": "Tidak ada yang cocok. Coba kata lain.",
+    "coba": "Coba:",
+    "petunjuk": "Hasil muncul begitu huruf diketik. Tekan Escape untuk menutup.",
+    "jenis": {
+      "aplikasi": "Aplikasi",
+      "ekstensi": "Ekstensi",
+      "panduan": "Panduan",
+      "tulisan": "Blog",
+      "bagian": "Bagian",
+      "halaman": "Halaman",
+      "tanya": "Tanya jawab"
+    }
+  },
+  "bilah": {
+    "grid": "Tampilan grid",
+    "baris": "Tampilan baris"
+  },
+  "kartu": {
+    "dasar": "Turunan dari",
+    "sumber": "Kode sumber",
+    "modul": "modul",
+    "pasang": "Cara memasang"
+  },
+  "kaki": {
+    "tim": "Proyek Rout",
+    "dukung": "Dukung",
+    "pesan": "Dikerjakan di Indonesia"
+  },
+  "galat": {
+    "judul": "Halaman tidak ditemukan",
+    "pesan": "Alamat yang dibuka tidak ada atau sudah dipindahkan.",
+    "beranda": "Kembali ke beranda"
+  },
+  "beranda": {
+    "tagline": "Aplikasi Android, repo ekstensi, dan panduan untuk komik, donghua, dan berkas.",
+    "cari": "Cari di Rout",
+    "cariSingkat": "Cari",
+    "bagianAria": "Bagian situs",
+    "komunitasAria": "Kanal komunitas"
+  },
+  "bagian": {
+    "aplikasi": "Aplikasi",
+    "ekstensi": "Ekstensi",
+    "panduan": "Panduan",
+    "blog": "Blog"
+  },
+  "software": {
+    "judul": "Aplikasi",
+    "deskripsi": "Aplikasi Android Rout yang berjalan sendiri di perangkat, tanpa server perantara."
+  },
+  "extensions": {
+    "judul": "Ekstensi",
+    "deskripsi": "Repo ekstensi Rout untuk Cloudstream, Komikku, dan Mihon."
+  },
+  "guides": {
+    "judul": "Panduan",
+    "deskripsi": "Cara memasang dan memakai proyek Rout, langkah demi langkah."
+  },
+  "blog": {
+    "judul": "Blog",
+    "deskripsi": "Catatan dan kabar seputar proyek Rout."
+  },
+  "faq": {
+    "judul": "Tanya jawab",
+    "deskripsi": "Pertanyaan yang sering muncul soal proyek Rout.",
+    "pengantar": "Pertanyaan yang paling sering muncul soal proyek Rout. Jawabannya merujuk ke halaman yang memang memuat isinya.",
+    "tanyaAria": "Daftar tanya jawab",
+    "penutup": "Pertanyaan lain bisa dikirim lewat surel atau dibuka sebagai keluhan di GitHub."
+  },
+  "pencarian": {
+    "judul": "Pencarian",
+    "ketik": "Cari aplikasi, ekstensi, panduan, atau tulisan…",
+    "pengantar": "Ketik kata kuncinya. Hasilnya datang dari data situs sendiri, tanpa memuat apa pun dari jaringan.",
+    "saring": "Saring menurut jenis:",
+    "semua": "Semua",
+    "hasil": "Hasil",
+    "jelajah": "Jelajahi bagian situs",
+    "istilah": "Kata yang sering dicari",
+    "kosong": "Tidak ada yang cocok",
+    "kosongPesan": "Coba ubah kata pencarian atau saringnya."
+  },
+  "privasi": {
+    "judul": "Kebijakan privasi",
+    "deskripsi": "Cookie dan data yang benar-benar disimpan situs ini.",
+    "pengantar": "Situs ini statis dan sederhana, jadi kebijakan privasinya pendek. Halaman ini menuliskan seluruhnya, bukan meringkasnya."
+  },
+  "daftar": {
+    "cariSoftware": "Cari aplikasi…",
+    "cariEkstensi": "Cari ekstensi…",
+    "cariPanduan": "Cari panduan…",
+    "ariaSoftware": "Cari aplikasi berdasarkan nama atau keterangan",
+    "ariaEkstensi": "Cari ekstensi berdasarkan nama atau keterangan",
+    "ariaPanduan": "Cari panduan berdasarkan nama atau ringkasan",
+    "hitungAplikasi": "Menampilkan {n} aplikasi",
+    "hitungEkstensi": "Menampilkan {n} repo ekstensi",
+    "hitungPanduan": "Menampilkan {n} panduan",
+    "hitungTulisan": "Menampilkan {n} tulisan",
+    "kosongAplikasi": "Tidak ada aplikasi yang cocok",
+    "kosongEkstensi": "Tidak ada repo ekstensi yang cocok",
+    "kosongPanduan": "Belum ada panduan",
+    "kosongTulisan": "Belum ada tulisan",
+    "kosongCoba": "Coba ubah saring atau kata pencariannya.",
+    "kosongJujur": "Isinya menyusul. Halaman ini sengaja tidak diisi contoh karangan."
+  },
+  "saring": {
+    "jenis": "Jenis",
+    "bahasa": "Bahasa",
+    "aplikasi": "Aplikasi penerima",
+    "urut": "Urut",
+    "semua": "Semua"
+  },
+  "urut": {
+    "namaNaik": "Nama (A-Z)",
+    "namaTurun": "Nama (Z-A)",
+    "jenis": "Jenis",
+    "bahasa": "Bahasa",
+    "modul": "Jumlah modul"
+  },
+  "detail": {
+    "kembali": "Kembali ke {bagian}",
+    "sumber": "Kode sumber",
+    "sumberTertutup": "Kode sumbernya belum dibuka",
+    "dasar": "Turunan dari",
+    "tentang": "Tentang",
+    "situs": "Situs proyek",
+    "bahasa": "Bahasa",
+    "ringkas": "Ringkas",
+    "modul": "Modul di dalamnya",
+    "pasang": "Cara memasang",
+    "tautan": "Tautan",
+    "salin": "Salin alamat",
+    "tersalin": "Alamat disalin.",
+    "gagalSalin": "Klipbor tidak tersedia, salin alamat ini sendiri:",
+    "pasangOtomatis": "Pasang otomatis",
+    "salinManual": "Salin alamat",
+    "izin": "Izin Google",
+    "lainnya": "Karya lain"
+  },
+  "info": {
+    "oleh": "Dikerjakan oleh"
+  },
+  "tentang": {
+    "bukaJudul": "Satu bab lagi.",
+    "buka": "Rout dikerjakan seorang saja: Ifan (IfanID) dari Indonesia. Isinya aplikasi Android dan repo ekstensi yang berjalan sendiri di perangkat, tanpa server perantara dan tanpa iklan.",
+    "direktoriJudul": "Isi situsnya",
+    "ajakJudul": "Punya kabar yang kami luput?",
+    "ajak": "Usulkan halaman, laporkan tautan yang sudah basi, atau kirim usulan panduan supaya cara pakainya terdokumentasi.",
+    "sosialJudul": "Ikut menyimak",
+    "catatanJudul": "Sebelum memasang",
+    "catatan": "Rout tidak menanggung apa pun atas aplikasi maupun repo pihak lain yang dipakai bersama proyek ini. Periksa sumber dan izinnya sebelum memasang, dan baca kebijakan privasi situs ini untuk tahu data apa yang benar-benar disimpan."
+  },
+  "dukung": {
+    "judul": "Dukung",
+    "deskripsi": "Keadaan kanal dukungan proyek Rout.",
+    "buka": "Proyek Rout dikerjakan sendiri, tanpa iklan dan tanpa pelacak. Halaman ini mencatat apa adanya soal kanal dukungan yang tersedia.",
+    "kanal": "Belum ada kanal donasi. Proyek Rout tidak menerima donasi uang, dan situs ini tidak memasang tautan pembayaran.",
+    "caraJudul": "Yang bisa dilakukan sekarang",
+    "cara": [
+      "Membintangi repo di GitHub supaya proyeknya lebih mudah ditemukan orang lain.",
+      "Melaporkan masalah atau usulan lewat halaman keluhan di repo yang bersangkutan.",
+      "Mengirim usulan panduan lewat halaman kontribusi supaya cara pakainya terdokumentasi."
+    ],
+    "catatan": "Kalau suatu saat ada kanal dukungan resmi, alamatnya akan ditulis di halaman ini, bukan di tempat lain."
+  },
+  "kontribusi": {
+    "judul": "Kontribusi",
+    "deskripsi": "Cara ikut mengerjakan proyek Rout atau mengirim usulan panduan.",
+    "pengantar": "Proyek Rout terbuka untuk kabar, keluhan, dan usulan. Halamannya menjelaskan tiga jalan yang benar-benar tersedia.",
+    "githubJudul": "Repo di GitHub",
+    "githubKet": "Kode sumber enam proyek terbuka di GitHub. Keluhan dan usulan ditulis di halaman keluhan repo yang bersangkutan.",
+    "surelJudul": "Surel",
+    "surelKet": "Pertanyaan yang tidak cocok ditulis di halaman keluhan bisa dikirim ke routbase.app{'@'}gmail.com.",
+    "panduanJudul": "Usulan panduan",
+    "panduanKet": "Punya langkah pemasangan yang layak ditulis? Halaman usulan panduan menjelaskan isi yang dikirim.",
+    "catatan": "Tidak ada formulir di situs ini dan tidak ada akun pengguna. Semua kiriman lewat GitHub atau surel."
+  },
+  "usulan": {
+    "judul": "Usulan panduan",
+    "deskripsi": "Isi dan cara mengirim usulan panduan untuk proyek Rout.",
+    "pengantar": "Panduan di situs ini ditulis dari langkah yang benar-benar dipakai. Usulan pembaca dipakai untuk menutup bagian yang belum terdokumentasi.",
+    "belum": "Formulir pengiriman belum tersedia. Situs ini statis dan tidak punya penerima di server, jadi tidak ada kotak isian yang bisa mengirim data sendiri.",
+    "kirimJudul": "Cara mengirim sekarang",
+    "kirim": "Kirim usulannya lewat surel ke routbase.app{'@'}gmail.com, atau buka sebagai usulan di halaman keluhan repo yang bersangkutan."
+  },
+  "tanpaIzin": {
+    "judul": "Akses tidak diizinkan",
+    "deskripsi": "Halaman akses tidak diizinkan.",
+    "pengantar": "Alamat ini dipakai untuk permintaan yang tidak diizinkan. Tidak ada data yang terbuka di sini, dan tidak ada yang perlu diisi.",
+    "kembali": "Kembali ke beranda"
+  }
+}

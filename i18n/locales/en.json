@@ -1,0 +1,226 @@
+{
+  "menu": {
+    "home": "Home",
+    "software": "Software",
+    "extensions": "Extensions",
+    "guides": "Guides",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "about": "About",
+    "privacy": "Privacy Policy",
+    "pages": "Pages",
+    "contribute": "Contribute",
+    "donate": "Support",
+    "search": "Search…"
+  },
+  "laci": {
+    "judul": "Menu",
+    "tutup": "Close menu",
+    "komunitas": "Join the community"
+  },
+  "tema": {
+    "judul": "Theme mode",
+    "tombol": "Toggle theme; hold for options",
+    "terang": "Light",
+    "gelap": "Dark",
+    "otomatis": "System (auto)"
+  },
+  "kepala": {
+    "gantiBahasa": "Change language",
+    "bahasa": "Language"
+  },
+  "cari": {
+    "judul": "Search",
+    "ketik": "Search apps, extensions, or guides…",
+    "tutup": "Close search",
+    "kosong": "Nothing matched. Try another word.",
+    "coba": "Try:",
+    "petunjuk": "Results appear as you type. Press Escape to close.",
+    "jenis": {
+      "aplikasi": "App",
+      "ekstensi": "Extension",
+      "panduan": "Guide",
+      "tulisan": "Blog",
+      "bagian": "Section",
+      "halaman": "Page",
+      "tanya": "FAQ"
+    }
+  },
+  "bilah": {
+    "grid": "Grid view",
+    "baris": "List view"
+  },
+  "kartu": {
+    "dasar": "Forked from",
+    "sumber": "Source code",
+    "modul": "modules",
+    "pasang": "How to install"
+  },
+  "kaki": {
+    "tim": "The Rout projects",
+    "dukung": "Support",
+    "pesan": "Built in Indonesia"
+  },
+  "galat": {
+    "judul": "Page not found",
+    "pesan": "The address you opened does not exist or has been moved.",
+    "beranda": "Go to the homepage"
+  },
+  "beranda": {
+    "tagline": "Android apps, extension repos, and guides for comics, donghua, and files.",
+    "cari": "Search Rout",
+    "cariSingkat": "Search",
+    "bagianAria": "Site sections",
+    "komunitasAria": "Community channels"
+  },
+  "bagian": {
+    "aplikasi": "Software",
+    "ekstensi": "Extensions",
+    "panduan": "Guides",
+    "blog": "Blog"
+  },
+  "software": {
+    "judul": "Software",
+    "deskripsi": "Rout Android apps that run on their own on the device, with no server in between."
+  },
+  "extensions": {
+    "judul": "Extensions",
+    "deskripsi": "Rout extension repos for Cloudstream, Komikku, and Mihon."
+  },
+  "guides": {
+    "judul": "Guides",
+    "deskripsi": "Step-by-step help for installing and using the Rout projects."
+  },
+  "blog": {
+    "judul": "Blog",
+    "deskripsi": "Notes and news about the Rout projects."
+  },
+  "faq": {
+    "judul": "FAQ",
+    "deskripsi": "Common questions about the Rout projects.",
+    "pengantar": "The questions that come up most about the Rout projects. The answers point to the pages that actually hold the detail.",
+    "tanyaAria": "Frequently asked questions",
+    "penutup": "Other questions can be sent by email or opened as an issue on GitHub."
+  },
+  "pencarian": {
+    "judul": "Search",
+    "ketik": "Search apps, extensions, guides, or posts…",
+    "pengantar": "Type a keyword. The results come from the site data itself, without fetching anything from the network.",
+    "saring": "Filter by type:",
+    "semua": "All",
+    "hasil": "Results",
+    "jelajah": "Browse the site sections",
+    "istilah": "Popular search terms",
+    "kosong": "No results",
+    "kosongPesan": "Try changing the search word or the filter."
+  },
+  "privasi": {
+    "judul": "Privacy policy",
+    "deskripsi": "The cookies and data this site actually stores.",
+    "pengantar": "This site is static and simple, so its privacy policy is short. This page writes it out in full rather than summarising."
+  },
+  "daftar": {
+    "cariSoftware": "Search software…",
+    "cariEkstensi": "Search extensions…",
+    "cariPanduan": "Search guides…",
+    "ariaSoftware": "Search software by name or description",
+    "ariaEkstensi": "Search extensions by name or description",
+    "ariaPanduan": "Search guides by name or summary",
+    "hitungAplikasi": "Showing {n} apps",
+    "hitungEkstensi": "Showing {n} extension repos",
+    "hitungPanduan": "Showing {n} guides",
+    "hitungTulisan": "Showing {n} posts",
+    "kosongAplikasi": "No matching software",
+    "kosongEkstensi": "No matching extension repos",
+    "kosongPanduan": "No guides yet",
+    "kosongTulisan": "No posts yet",
+    "kosongCoba": "Try changing the filter or the search word.",
+    "kosongJujur": "Content is coming. This page is deliberately not filled with invented examples."
+  },
+  "saring": {
+    "jenis": "Type",
+    "bahasa": "Language",
+    "aplikasi": "Receiving app",
+    "urut": "Sort",
+    "semua": "All"
+  },
+  "urut": {
+    "namaNaik": "Name (A-Z)",
+    "namaTurun": "Name (Z-A)",
+    "jenis": "Type",
+    "bahasa": "Language",
+    "modul": "Module count"
+  },
+  "detail": {
+    "kembali": "Back to {bagian}",
+    "sumber": "Source code",
+    "sumberTertutup": "Source code is not public yet",
+    "dasar": "Forked from",
+    "tentang": "About",
+    "situs": "Project site",
+    "bahasa": "Language",
+    "ringkas": "Overview",
+    "modul": "Modules inside",
+    "pasang": "How to install",
+    "tautan": "Links",
+    "salin": "Copy the address",
+    "tersalin": "Address copied.",
+    "gagalSalin": "Clipboard is not available, copy this address yourself:",
+    "pasangOtomatis": "Auto install",
+    "salinManual": "Copy the address",
+    "izin": "Google permission",
+    "lainnya": "Other work"
+  },
+  "info": {
+    "oleh": "Built by"
+  },
+  "tentang": {
+    "bukaJudul": "One more chapter.",
+    "buka": "Rout is built by one person: Ifan (IfanID) from Indonesia. It is Android apps and extension repos that run on their own on the device, with no server in between and no ads.",
+    "direktoriJudul": "Inside the site",
+    "ajakJudul": "Know something we missed?",
+    "ajak": "Suggest a page, flag an outdated link, or send a guide suggestion so the way to use it gets documented.",
+    "sosialJudul": "Follow along",
+    "catatanJudul": "Before you install",
+    "catatan": "Rout takes no responsibility for third-party apps or repos used alongside these projects. Check the source and permissions before installing, and read this site privacy policy to see exactly what data is stored."
+  },
+  "dukung": {
+    "judul": "Support",
+    "deskripsi": "The state of the support channels for the Rout projects.",
+    "buka": "The Rout projects are made solo, with no ads and no trackers. This page states plainly what support channels exist.",
+    "kanal": "There is no donation channel yet. The Rout projects take no money, and this site carries no payment link.",
+    "caraJudul": "What you can do right now",
+    "cara": [
+      "Star the repo on GitHub so the project is easier for others to find.",
+      "Report a problem or a suggestion through the issues page of the repo concerned.",
+      "Send a guide suggestion through the contribute page so the way to use it gets documented."
+    ],
+    "catatan": "If an official support channel opens later, its address will be written on this page, not elsewhere."
+  },
+  "kontribusi": {
+    "judul": "Contribute",
+    "deskripsi": "How to help build the Rout projects or send a guide suggestion.",
+    "pengantar": "The Rout projects are open to notes, issues, and suggestions. This page sets out the three routes that really exist.",
+    "githubJudul": "Repos on GitHub",
+    "githubKet": "The source code of six projects is open on GitHub. Issues and suggestions go on the issues page of the repo concerned.",
+    "surelJudul": "Email",
+    "surelKet": "Questions that do not fit an issues page can be sent to routbase.app{'@'}gmail.com.",
+    "panduanJudul": "Guide suggestions",
+    "panduanKet": "Got an install step worth writing down? The guide suggestion page explains what to send.",
+    "catatan": "There is no form on this site and no user account. Everything goes through GitHub or email."
+  },
+  "usulan": {
+    "judul": "Guide suggestion",
+    "deskripsi": "What to send in a guide suggestion for the Rout projects, and how to send it.",
+    "pengantar": "The guides on this site are written from steps that are really used. Reader suggestions close the parts that are not documented yet.",
+    "belum": "There is no submission form yet. This site is static and has no receiver on a server, so there is no input box that can send data on its own.",
+    "kirimJudul": "How to send it for now",
+    "kirim": "Send the suggestion by email to routbase.app{'@'}gmail.com, or open it as a suggestion on the issues page of the repo concerned."
+  },
+  "tanpaIzin": {
+    "judul": "Unauthorized",
+    "deskripsi": "Unauthorized access page.",
+    "pengantar": "This address is used for requests that are not authorized. Nothing is exposed here, and there is nothing to fill in.",
+    "kembali": "Back to the home page"
+  }
+}
