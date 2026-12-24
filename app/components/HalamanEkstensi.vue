@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ExternalLink } from 'lucide-vue-next'
-import { bagianProyek, proyekBagian, proyekSlug, type Proyek } from '~/data/proyek'
+import { bagianProyek, proyekBagian, proyekSlug, repoVisibilitas, type Proyek } from '~/data/proyek'
 import { ekstensiHalaman, type HalamanEkstensi } from '~/data/ekstensi'
 
 /* Badan halaman repo ekstensi, mengikuti ExtensionDetailPage Miyomi:
@@ -34,11 +34,13 @@ const pasang = proyekKosong.pasang
 
 const bagian = computed(() => bagianProyek(proyek))
 
+/* Repo ekstensi yang dipasang dan repo kode sumbernya dua-duanya publik, jadi
+ * lencananya "Repo publik". */
+const visibilitas = computed(() => repoVisibilitas(proyek))
+
 const terkait = computed(() =>
   proyekBagian(proyek.bagian).filter((item) => item.slug !== proyek.slug)
 )
-
-const alamatTampil = (alamat: string) => alamat.replace(/^https?:\/\//, '')
 
 const labelBagian = computed(() => t(`bagian.${proyek.bagian}`))
 </script>
@@ -71,6 +73,7 @@ const labelBagian = computed(() => t(`bagian.${proyek.bagian}`))
       <div class="v5-tags">
         <LencanaTanda :tag="teks(proyek.jenis)" warna="ekstensi" />
         <LencanaTanda :tag="teks(pasang.aplikasi)" warna="bahasa" />
+        <LencanaTanda :tag="t(`repo.${visibilitas}`)" :warna="visibilitas" />
       </div>
 
       <BlokPasang
@@ -80,10 +83,6 @@ const labelBagian = computed(() => t(`bagian.${proyek.bagian}`))
       />
 
       <div class="v5-links">
-        <a :href="pasang.salin" target="_blank" rel="noopener noreferrer">
-          <ExternalLink :size="16" aria-hidden />
-          {{ alamatTampil(pasang.salin) }}
-        </a>
         <a :href="halaman.sumber" target="_blank" rel="noopener noreferrer">
           <ExternalLink :size="16" aria-hidden />
           {{ teks(halaman.tautanSumber) }}

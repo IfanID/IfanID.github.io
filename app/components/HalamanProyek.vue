@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ExternalLink, GitFork } from 'lucide-vue-next'
-import { bagianProyek, proyekBagian, type Proyek } from '~/data/proyek'
+import { bagianProyek, proyekBagian, repoVisibilitas, type Proyek } from '~/data/proyek'
 
 /* Badan halaman penjelasan aplikasi, mengikuti AppDetailPage Miyomi: jalan
  * kembali, kepala berisi ikon dan nama, ringkasan, lencana, tombol repo, lalu
@@ -17,6 +17,9 @@ const teks = useTeks()
 
 const bagian = computed(() => bagianProyek(props.proyek))
 
+/* Keterangan visibilitas repo: publik atau privat. */
+const visibilitas = computed(() => repoVisibilitas(props.proyek))
+
 /* Karya lain di bagian yang sama, sebagai jalan masuk berikutnya. */
 const terkait = computed(() =>
   proyekBagian(props.proyek.bagian).filter((item) => item.slug !== props.proyek.slug)
@@ -26,9 +29,6 @@ const terkait = computed(() =>
 const barisJenis = computed(() =>
   [teks(props.proyek.jenis), props.proyek.bahasa].filter(Boolean).join(' · ')
 )
-
-/* Alamat repo panjang; awalan protokolnya dipangkas di teks tautan saja. */
-const alamatTampil = (alamat: string) => alamat.replace(/^https?:\/\//, '')
 
 const labelBagian = computed(() => t(`bagian.${props.proyek.bagian}`))
 </script>
@@ -60,6 +60,7 @@ const labelBagian = computed(() => t(`bagian.${props.proyek.bagian}`))
 
       <div class="v5-tags">
         <LencanaTanda :tag="teks(proyek.jenis)" warna="aplikasi" />
+        <LencanaTanda :tag="t(`repo.${visibilitas}`)" :warna="visibilitas" />
       </div>
 
       <a
@@ -72,14 +73,6 @@ const labelBagian = computed(() => t(`bagian.${props.proyek.bagian}`))
         <ExternalLink :size="18" aria-hidden />
         {{ t('detail.sumber') }}
       </a>
-      <p v-else class="v5-credits">{{ t('detail.sumberTertutup') }}</p>
-
-      <div v-if="proyek.repo" class="v5-links">
-        <a :href="proyek.repo" target="_blank" rel="noopener noreferrer">
-          <ExternalLink :size="16" aria-hidden />
-          {{ alamatTampil(proyek.repo) }}
-        </a>
-      </div>
     </section>
 
     <section class="v5-about">

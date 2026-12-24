@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ExternalLink, Download, ListTree } from 'lucide-vue-next'
-import type { Proyek } from '~/data/proyek'
+import { repoVisibilitas, type Proyek } from '~/data/proyek'
 import { ekstensiHalaman } from '~/data/ekstensi'
 
 /* Kartu repo ekstensi daftar /extensions/, mengikuti ExtensionGridCard dan
@@ -17,9 +17,13 @@ const teks = useTeks()
 const halaman = computed(() => ekstensiHalaman[props.proyek.slug])
 const jumlahModul = computed(() => halaman.value?.modul.length ?? 0)
 
+/* Repo ekstensinya publik, jadi kartunya berlabel "Repo publik". */
+const visibilitas = computed(() => repoVisibilitas(props.proyek))
+
 const lencana = computed(() => [
   { tag: teks(props.proyek.jenis), warna: 'ekstensi' as const },
-  ...(props.proyek.pasang ? [{ tag: teks(props.proyek.pasang.aplikasi), warna: 'bahasa' as const }] : [])
+  ...(props.proyek.pasang ? [{ tag: teks(props.proyek.pasang.aplikasi), warna: 'bahasa' as const }] : []),
+  { tag: t(`repo.${visibilitas.value}`), warna: visibilitas.value }
 ])
 </script>
 

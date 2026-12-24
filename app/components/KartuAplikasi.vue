@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { GitFork, ExternalLink } from 'lucide-vue-next'
-import type { Proyek } from '~/data/proyek'
+import { repoVisibilitas, type Proyek } from '~/data/proyek'
 
 /* Kartu aplikasi daftar /software/, mengikuti AppGridCard dan AppListCard
  * Miyomi. Isinya diambil dari satu proyek Rout, jadi satu kartu cukup
@@ -14,9 +14,12 @@ const props = defineProps<{ proyek: Proyek; tampilan: 'grid' | 'baris' }>()
 const { t } = useI18n()
 const teks = useTeks()
 
+const visibilitas = computed(() => repoVisibilitas(props.proyek))
+
 const lencana = computed(() => [
   { tag: teks(props.proyek.jenis), warna: 'aplikasi' as const },
-  ...(props.proyek.bahasa ? [{ tag: props.proyek.bahasa, warna: 'bahasa' as const }] : [])
+  ...(props.proyek.bahasa ? [{ tag: props.proyek.bahasa, warna: 'bahasa' as const }] : []),
+  { tag: t(`repo.${visibilitas.value}`), warna: visibilitas.value }
 ])
 </script>
 

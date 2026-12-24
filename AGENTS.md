@@ -87,7 +87,7 @@ Berkas ini hanya menambah hal khas proyek ini.
 | `/guides/` | Daftar panduan, masih kosong |
 | `/blog/` | Daftar tulisan blog, masih kosong |
 | `/faq/` | Tanya jawab, accordion sembilan butir |
-| `/donate/` | Keadaan kanal dukungan: belum ada donasi |
+| `/donate/` | Kanal dukungan resmi lewat Trakteer |
 | `/contribute/` | Tiga jalan ikut serta: GitHub, surel, usulan panduan |
 | `/submit-guide/` | Cara mengirim usulan panduan, tanpa formulir |
 | `/search/` | Pencarian tetap: kotak cari, empat kartu bagian, dan enam kata kerap dicari |
@@ -135,9 +135,10 @@ Berkas ini hanya menambah hal khas proyek ini.
   (kelas `.mi-*`): Tanya jawab dari `app/data/faq.ts`, Blog dari
   `app/data/blog.ts`, dan kebijakan privasi situs dari `app/data/privasi.ts`.
   Halaman Dukung, Kontribusi, dan Usulan panduan tidak punya data sendiri:
-  isinya pendek dan ditulis di halamannya, dengan catatan jujur bahwa belum ada
-  kanal donasi dan belum ada formulir. Tidak ada tautan pembayaran atau kotak
-  isian yang dikarang.
+  isinya pendek dan ditulis di halamannya. Satu-satunya tautan pembayaran yang
+  dipasang ada di halaman Dukung, yaitu kanal dukungan resmi Trakteer
+  (`https://trakteer.id/rout/gift`); halaman Kontribusi dan Usulan panduan
+  tidak memasang tautan pembayaran, dan tidak ada kotak isian yang dikarang.
 - Isi tiap halaman repo ekstensi (ringkasan, daftar modul, cara memasang,
   tautan kode sumber) ada di `app/data/ekstensi.ts`, dan daftar panduan di
   `app/data/panduan.ts` (untuk sekarang kosong). Alamat repo yang disalin

@@ -45,38 +45,68 @@ export const nookHalaman = {
     en: 'The Rout Nook library screen with shelves of saved manga covers.'
   },
   fiturJudul: { id: 'Fitur', en: 'Features' },
-  fitur: [
+  fiturKhasJudul: { id: 'Fitur khas Rout', en: "Rout's own features" },
+  fiturKhas: [
     {
-      id: 'Feed memantau update dari banyak source sekaligus, global maupun per source, dengan urutan yang bisa diatur.',
-      en: 'The feed follows updates from many sources at once, globally or per source, in an order you set.'
+      id: 'Cadangan ke Google Drive — mengunggah cadangan ke folder Rout Nook di Drive dan memulihkannya dari sana.',
+      en: 'Google Drive backup — uploads the backup to the Rout Nook folder in Drive and restores it from there.'
     },
     {
-      id: 'Saved search menyimpan query dan filter per source, lalu membukanya lagi lewat chip di halaman source.',
-      en: 'Saved searches keep the query and filters for a source, and reopen them from a chip on the source page.'
+      id: 'Penanda bacaan antar-sumber — saat membaca komik dari sumber lain yang judulnya ada di Pustaka, bab berikutnya ditandai ikon sumber Pustaka dan halaman terakhir Anda. Posisi halaman disalin ke semua salinan judul itu, sedangkan status terbaca dan riwayat tetap di Pustaka, jadi Lanjut selalu memulihkan bab dan halaman yang sama. Bab di sumber lain tidak ikut tercentang terbaca, dan progresnya hanya tampil lewat penanda. Tombol Baca normal melepas tautan itu untuk entri tersebut.',
+      en: 'Cross-source reading marker — when you read a comic from another source whose title is in your library, the next chapter is marked with the library source icon and your last saved page. Page position is copied to every copy of that title, while reading status and history stay on the library entry, so Continue always resumes the same chapter and page. Chapters in other sources are not ticked as read, and their progress shows only through the marker. A Normal read button unlinks that entry.'
     },
     {
-      id: 'Tipe webtoon dikenali otomatis dari source yang dipakai.',
-      en: 'The webtoon type is detected from the source in use.'
+      id: 'Badge sumber di luar Pustaka — judul di layar buka sumber dan pencarian yang sudah ada di Pustaka ditandai ikon sumber penyimpannya; judul yang masuk entri gabungan cukup memakai ikon gabungan.',
+      en: 'Source badges outside the library — titles on the source browse and search screens that are already in your library are marked with the storing source icon; titles in a merged entry use just the merged icon.'
+    }
+  ] as Teks[],
+  fiturPortKomikkuJudul: {
+    id: 'Fitur dari Komikku / TachiyomiSY',
+    en: 'Features from Komikku / TachiyomiSY'
+  },
+  fiturPortKomikku: [
+    {
+      id: 'Feed multi-sumber — memantau update dari banyak source sekaligus, global maupun per source, dengan urutan yang bisa diatur.',
+      en: 'Multi-source feed — follows updates from many sources at once, globally or per source, in an order you set.'
     },
     {
-      id: 'Mode tampilan pembaca, arah baca, dan setelan lanjutan bisa diatur.',
-      en: 'Reader display mode, reading direction, and advanced settings are configurable.'
+      id: 'Pencarian tersimpan per source — menyimpan query dan filter per source, lalu membukanya lagi lewat chip di halaman source.',
+      en: 'Saved searches per source — keep the query and filters for a source, and reopen them from a chip on the source page.'
     },
     {
-      id: 'Tracker: MangaBaka, MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Bangumi, dan Hikka.',
-      en: 'Trackers: MangaBaka, MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Bangumi, and Hikka.'
+      id: 'Deteksi webtoon otomatis — mengenali tipe manga dari source yang dipakai.',
+      en: 'Automatic webtoon detection — reads the manga type from the source in use.'
     },
     {
-      id: 'Kategori, tema terang dan gelap, serta tema kustom.',
-      en: 'Categories, light and dark themes, and custom themes.'
+      id: 'Tema kustom — pemilih warna dan gaya skema sendiri.',
+      en: 'Custom themes — a colour picker and a scheme style of your own.'
+    }
+  ] as Teks[],
+  fiturMihonJudul: { id: 'Fitur dari Mihon / Tachiyomi', en: 'Features from Mihon / Tachiyomi' },
+  fiturMihon: [
+    {
+      id: 'Pelacak — MangaBaka, MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Bangumi, dan Hikka.',
+      en: 'Trackers — MangaBaka, MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Bangumi, and Hikka.'
     },
     {
-      id: 'Pembaruan pustaka bisa dijadwalkan.',
-      en: 'Library updates can be scheduled.'
+      id: 'Kategori — menata pustaka.',
+      en: 'Categories — organise the library.'
     },
     {
-      id: 'Cadangan lokal menyertakan Feed dan saved search.',
-      en: 'Local backups include the feed and saved searches.'
+      id: 'Tema — terang dan gelap.',
+      en: 'Themes — light and dark.'
+    },
+    {
+      id: 'Mode pembaca — mode tampilan, arah baca, dan setelan lanjutan yang bisa diatur.',
+      en: 'Reader — configurable display mode, reading direction, and advanced settings.'
+    },
+    {
+      id: 'Pembaruan pustaka — terjadwal.',
+      en: 'Library updates — run on a schedule.'
+    },
+    {
+      id: 'Cadangan lokal — tersimpan di perangkat.',
+      en: 'Local backups — kept on the device.'
     }
   ] as Teks[],
   cadanganJudul: {

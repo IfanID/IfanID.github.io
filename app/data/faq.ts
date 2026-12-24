@@ -101,8 +101,8 @@ export const daftarTanyaJawab: TanyaJawab[] = [
       en: 'Is there a way to donate?'
     },
     jawab: {
-      id: 'Belum ada. Proyek Rout belum punya kanal donasi, dan halaman dukung mencatat keadaannya apa adanya.',
-      en: 'Not yet. The Rout projects have no donation channel, and the support page states that plainly.'
+      id: 'Ada. Kanal dukungan resmi proyek Rout adalah Trakteer, dan alamatnya ada di halaman dukung.',
+      en: 'Yes. The official support channel for the Rout projects is Trakteer, and its address is on the support page.'
     },
     tautan: { ke: '/donate/', teks: { id: 'Halaman dukung', en: 'Support page' } }
   },

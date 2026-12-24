@@ -8,9 +8,10 @@
  *
  * Karya aplikasi beralamat di /software/<slug>/ dan karya ekstensi di
  * /extensions/<slug>/, sementara daftar bagiannya berdiri di /software/
- * dan /extensions/. Satu pengecualian: repo Rout Nook masih privat, jadi
- * repo-nya null dan isi halaman penjelasannya lebih lengkap dari proyek lain
- * karena halaman itu yang dinilai peninjau izin Google.
+ * dan /extensions/. Dua aplikasi repo-nya masih privat, yaitu Rout Nook dan
+ * Rout, jadi repo-nya null dan tombol kode sumbernya tidak tampil. Isi halaman
+ * Rout Nook lebih lengkap dari proyek lain karena halaman itu yang dinilai
+ * peninjau izin Google.
  *
  * Semua teks yang menjelaskan proyek disimpan dua bahasa di sini, bukan di
  * berkas bahasa i18n: isinya menempel pada datanya, jadi satu proyek beserta
@@ -167,7 +168,7 @@ export const daftarProyek: Proyek[] = [
       en: 'A schedule tracker and episode player for Running Man, with an episode archive, SBS clips, and reminders.'
     },
     halaman: '/software/rout/',
-    repo: 'https://github.com/IfanID/rout',
+    repo: null,
     dasar: null,
     ikon: '/ikon/rout.png',
     bagian: 'aplikasi'
@@ -279,3 +280,12 @@ export const proyekSlug = (slug: string): Proyek | undefined =>
  * kembali ke daftar bagiannya. */
 export const bagianProyek = (proyek: Proyek): Bagian | undefined =>
   daftarBagian.find((bagian) => bagian.kunci === proyek.bagian)
+
+/* Visibilitas repo GitHub. Publik kalau alamatnya ada dan bisa dibuka, privat
+ * kalau kode sumbernya tidak dibuka. Kartu dan halaman penjelasan memakainya
+ * untuk memberi keterangan "Repo publik" atau "Repo privat", dan tombol kode
+ * sumber hanya muncul kalau reponya publik. */
+export type RepoVisibilitas = 'publik' | 'privat'
+
+export const repoVisibilitas = (proyek: Proyek): RepoVisibilitas =>
+  proyek.repo ? 'publik' : 'privat'

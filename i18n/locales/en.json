@@ -154,7 +154,6 @@
   "detail": {
     "kembali": "Back to {bagian}",
     "sumber": "Source code",
-    "sumberTertutup": "Source code is not public yet",
     "dasar": "Forked from",
     "tentang": "About",
     "situs": "Project site",
@@ -171,6 +170,10 @@
     "izin": "Google permission",
     "lainnya": "Other work"
   },
+  "repo": {
+    "publik": "Public repo",
+    "privat": "Private repo"
+  },
   "info": {
     "oleh": "Built by"
   },
@@ -186,16 +189,17 @@
   },
   "dukung": {
     "judul": "Support",
-    "deskripsi": "The state of the support channels for the Rout projects.",
-    "buka": "The Rout projects are made solo, with no ads and no trackers. This page states plainly what support channels exist.",
-    "kanal": "There is no donation channel yet. The Rout projects take no money, and this site carries no payment link.",
+    "deskripsi": "The official support channel for the Rout projects, through Trakteer.",
+    "buka": "The Rout projects are made solo, with no ads and no trackers. This page states plainly which support channels exist.",
+    "kanal": "There is one official support channel: Trakteer. No other channel exists, and this site carries no payment link besides this one. Support is always optional.",
+    "trakteerTombol": "Support via Trakteer",
     "caraJudul": "What you can do right now",
     "cara": [
       "Star the repo on GitHub so the project is easier for others to find.",
       "Report a problem or a suggestion through the issues page of the repo concerned.",
       "Send a guide suggestion through the contribute page so the way to use it gets documented."
     ],
-    "catatan": "If an official support channel opens later, its address will be written on this page, not elsewhere."
+    "catatan": "Thank you to everyone who chips in. If another channel opens later, its address will be written on this page too."
   },
   "kontribusi": {
     "judul": "Contribute",

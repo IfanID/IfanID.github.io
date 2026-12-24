@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ExternalLink, Mail } from 'lucide-vue-next'
-import { bagianProyek, proyekBagian, proyekSlug, type Proyek } from '~/data/proyek'
+import { bagianProyek, proyekBagian, proyekSlug, repoVisibilitas, type Proyek } from '~/data/proyek'
 import { nookHalaman } from '~/data/rout-nook'
 
 /* Halaman aplikasi Rout Nook, memakai gaya rinci Miyomi (v5-detail). Ini
@@ -16,6 +16,9 @@ const teks = useTeks()
 const proyek = proyekSlug('rout-nook') as Proyek
 
 const bagian = computed(() => bagianProyek(proyek))
+
+/* Rout Nook belum membuka kode sumbernya, jadi lencananya "Repo privat". */
+const visibilitas = computed(() => repoVisibilitas(proyek))
 
 const terkait = computed(() =>
   proyekBagian('aplikasi').filter((item) => item.slug !== 'rout-nook')
@@ -55,6 +58,7 @@ useSeoMeta({
 
       <div class="v5-tags">
         <LencanaTanda :tag="teks(proyek.jenis)" warna="aplikasi" />
+        <LencanaTanda :tag="t(`repo.${visibilitas}`)" :warna="visibilitas" />
       </div>
 
       <p class="v5-credits">{{ teks(nookHalaman.belumRilis) }}</p>
@@ -78,11 +82,34 @@ useSeoMeta({
     <section class="v5-about">
       <h2>{{ teks(nookHalaman.fiturJudul) }}</h2>
       <div class="theme-prose">
-        <ul class="list-disc ps-5 space-y-1">
-          <li v-for="(butir, urut) in nookHalaman.fitur" :key="urut">
+        <h3 class="text-[var(--text-primary)] font-semibold">
+          {{ teks(nookHalaman.fiturKhasJudul) }}
+        </h3>
+        <ul class="list-disc ps-5 space-y-1 mt-2">
+          <li v-for="(butir, urut) in nookHalaman.fiturKhas" :key="urut">
             {{ teks(butir) }}
           </li>
         </ul>
+        <details class="mt-4">
+          <summary class="text-[var(--text-primary)] font-semibold cursor-pointer">
+            {{ teks(nookHalaman.fiturPortKomikkuJudul) }}
+          </summary>
+          <ul class="list-disc ps-5 space-y-1 mt-2">
+            <li v-for="(butir, urut) in nookHalaman.fiturPortKomikku" :key="urut">
+              {{ teks(butir) }}
+            </li>
+          </ul>
+        </details>
+        <details class="mt-4">
+          <summary class="text-[var(--text-primary)] font-semibold cursor-pointer">
+            {{ teks(nookHalaman.fiturMihonJudul) }}
+          </summary>
+          <ul class="list-disc ps-5 space-y-1 mt-2">
+            <li v-for="(butir, urut) in nookHalaman.fiturMihon" :key="urut">
+              {{ teks(butir) }}
+            </li>
+          </ul>
+        </details>
       </div>
     </section>
 

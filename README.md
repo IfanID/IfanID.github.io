@@ -1,75 +1,40 @@
-# Nuxt Minimal Starter
+# rout-web — situs IfanID
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Situs pribadi [ifanid.github.io](https://ifanid.github.io/): daftar aplikasi, repo ekstensi,
+panduan, blog, dan halaman privasi Rout Nook. Situs statis, dibangun dengan Nuxt 4 dan
+diterbitkan otomatis ke GitHub Pages setiap push ke `main`.
 
-## Setup
+## Pengembangan
 
-Make sure to install dependencies:
+Butuh Node 24 atau lebih baru.
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev        # server pengembangan di http://localhost:3000
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Build dan terbit
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm run generate   # HTML statis di .output/public
+npm run preview    # pratinjau hasil build
 ```
 
-## Production
+Workflow `.github/workflows/deploy.yml` menjalankan `npm ci` dan `npm run generate`, lalu
+menerbitkan folder `dist` ke GitHub Pages. Karena CI yang selalu membangun ulang dari kode
+sumber, hasil build lokal (`.output/`, `dist/`) tidak ikut ter-deploy.
 
-Build the application for production:
+## Bahasa dan tema
 
-```bash
-# npm
-npm run build
+Situs dua bahasa lewat `@nuxtjs/i18n`: bahasa Indonesia di alamat aslinya, bahasa Inggris
+berawalan `/en/`. Teks antarmuka ada di `i18n/locales/`, sedangkan isi tiap proyek ada di
+`app/data/`. Saklar bahasa dan tema menyimpan pilihan pembaca di cookie, bukan menebaknya dari
+peramban. Rincian arsitektur, peta URL, dan aturan penyuntingan ada di `AGENTS.md`.
 
-# pnpm
-pnpm build
+## Pembaruan
 
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- Halaman daftar aplikasi dan ekstensi punya cari, saring, urut, dan tampilan grid/baris.
+- Setiap halaman tersedia dalam dua bahasa: Indonesia dan Inggris (`/en/`).
+- Ikon Rout Ext di halaman ekstensi diperbarui.
+- Halaman Rout Nook mencantumkan badge sumber, penanda bacaan antar-sumber, dan fitur hasil
+  port Komikku/TachiyomiSY yang dilipat seperti blok Mihon.

@@ -154,7 +154,6 @@
   "detail": {
     "kembali": "Kembali ke {bagian}",
     "sumber": "Kode sumber",
-    "sumberTertutup": "Kode sumbernya belum dibuka",
     "dasar": "Turunan dari",
     "tentang": "Tentang",
     "situs": "Situs proyek",
@@ -171,6 +170,10 @@
     "izin": "Izin Google",
     "lainnya": "Karya lain"
   },
+  "repo": {
+    "publik": "Repo publik",
+    "privat": "Repo privat"
+  },
   "info": {
     "oleh": "Dikerjakan oleh"
   },
@@ -186,16 +189,17 @@
   },
   "dukung": {
     "judul": "Dukung",
-    "deskripsi": "Keadaan kanal dukungan proyek Rout.",
-    "buka": "Proyek Rout dikerjakan sendiri, tanpa iklan dan tanpa pelacak. Halaman ini mencatat apa adanya soal kanal dukungan yang tersedia.",
-    "kanal": "Belum ada kanal donasi. Proyek Rout tidak menerima donasi uang, dan situs ini tidak memasang tautan pembayaran.",
+    "deskripsi": "Kanal dukungan resmi proyek Rout lewat Trakteer.",
+    "buka": "Proyek Rout dikerjakan sendiri, tanpa iklan dan tanpa pelacak. Halaman ini mencatat kanal dukungan yang benar-benar tersedia.",
+    "kanal": "Kanal dukungan resminya satu: Trakteer. Tidak ada kanal lain, dan situs ini tidak memasang tautan pembayaran selain ini. Dukungan selalu pilihan.",
+    "trakteerTombol": "Dukung lewat Trakteer",
     "caraJudul": "Yang bisa dilakukan sekarang",
     "cara": [
       "Membintangi repo di GitHub supaya proyeknya lebih mudah ditemukan orang lain.",
       "Melaporkan masalah atau usulan lewat halaman keluhan di repo yang bersangkutan.",
       "Mengirim usulan panduan lewat halaman kontribusi supaya cara pakainya terdokumentasi."
     ],
-    "catatan": "Kalau suatu saat ada kanal dukungan resmi, alamatnya akan ditulis di halaman ini, bukan di tempat lain."
+    "catatan": "Terima kasih untuk yang ikut mendukung. Kalau kanal lain dibuka nanti, alamatnya juga ditulis di halaman ini."
   },
   "kontribusi": {
     "judul": "Kontribusi",
