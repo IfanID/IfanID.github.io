@@ -10,7 +10,7 @@ import { ekstensiHalaman } from '~/data/ekstensi'
  * dalamnya, dan tautan kode sumbernya. Data modulnya dibaca dari
  * app/data/ekstensi.ts supaya jumlahnya tidak dikarang di kartu. Jenis repo
  * tidak diulang di baris meta karena isinya sepadan dengan aplikasi penerima
- * (Cloudstream, Komikku, dan Mihon). */
+ * (Rout Cloud, Komikku, dan Mihon). */
 const props = defineProps<{ proyek: Proyek; tampilan: 'grid' | 'baris' }>()
 
 const { t } = useI18n()

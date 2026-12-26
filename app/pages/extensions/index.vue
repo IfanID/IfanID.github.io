@@ -8,7 +8,7 @@ import { ekstensiHalaman } from '~/data/ekstensi'
  * benar-benar ada di Rout.
  *
  * Saringan jenis tidak dipakai karena isinya sepadan dengan aplikasi penerima
- * (Cloudstream atau Komikku dan Mihon), jadi pilihannya hanya mengulang. */
+ * (Rout Cloud atau Komikku dan Mihon), jadi pilihannya hanya mengulang. */
 const { t } = useI18n()
 const { tampilan } = useTampilan()
 

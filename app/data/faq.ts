@@ -24,8 +24,8 @@ export const daftarTanyaJawab: TanyaJawab[] = [
       en: 'What is Rout?'
     },
     jawab: {
-      id: 'Rout adalah rangkaian proyek Ifan (IfanID): aplikasi Android dan repo ekstensi, dikerjakan dari Indonesia. Aplikasi Rout berjalan sendiri di perangkat, sedangkan repo ekstensi menambah sumber ke aplikasi lain seperti Cloudstream, Komikku, atau Mihon.',
-      en: 'Rout is a set of projects by Ifan (IfanID): Android apps and extension repos, made from Indonesia. Rout apps run on their own on the device, while extension repos add sources to other apps such as Cloudstream, Komikku, or Mihon.'
+      id: 'Rout adalah rangkaian proyek Ifan (IfanID): aplikasi Android dan repo ekstensi, dikerjakan dari Indonesia. Aplikasi Rout berjalan sendiri di perangkat, sedangkan repo ekstensi menambah sumber ke aplikasi seperti Rout Cloud, Komikku, atau Mihon.',
+      en: 'Rout is a set of projects by Ifan (IfanID): Android apps and extension repos, made from Indonesia. Rout apps run on their own on the device, while extension repos add sources to apps such as Rout Cloud, Komikku, or Mihon.'
     },
     tautan: { ke: '/about/', teks: { id: 'Tentang Rout', en: 'About Rout' } }
   },
@@ -35,19 +35,19 @@ export const daftarTanyaJawab: TanyaJawab[] = [
       en: 'Which apps are part of Rout?'
     },
     jawab: {
-      id: 'Lima aplikasi: Rout Nook, Rout, Rout Gram, Rout Harbor, dan Rout Navi. Masing-masing punya halaman penjelasan yang memuat jenis, bahasa, dasar kodenya, dan tautan repo.',
-      en: 'Five apps: Rout Nook, Rout, Rout Gram, Rout Harbor, and Rout Navi. Each has a page with its type, language, code base, and repo link.'
+      id: 'Enam aplikasi: Rout Nook, Rout, Rout Cloud, Rout Gram, Rout Harbor, dan Rout Navi. Masing-masing punya halaman penjelasan yang memuat jenis, bahasa, dasar kodenya, dan tautan repo.',
+      en: 'Six apps: Rout Nook, Rout, Rout Cloud, Rout Gram, Rout Harbor, and Rout Navi. Each has a page with its type, language, code base, and repo link.'
     },
     tautan: { ke: '/software/', teks: { id: 'Daftar aplikasi', en: 'App list' } }
   },
   {
     tanya: {
-      id: 'Bagaimana memasang repo ekstensi Cloudstream?',
-      en: 'How do I install the Cloudstream extension repo?'
+      id: 'Bagaimana memasang repo ekstensi Rout Cloud?',
+      en: 'How do I install the Rout Cloud extension repo?'
     },
     jawab: {
-      id: 'Buka halaman Rout Watch, lalu pakai tombol Pasang otomatis dari ponsel yang sudah terpasang Cloudstream, atau salin URL-nya dan tempel di layar Pengaturan, bagian Ekstensi, menu Tambah repository.',
-      en: 'Open the Rout Watch page, then use Auto install from a phone that already has Cloudstream, or copy the URL and paste it in Settings, under Extensions, in the Add repository field.'
+      id: 'Buka halaman Rout Watch, lalu pakai tombol Pasang otomatis dari ponsel yang sudah terpasang Rout Cloud, atau salin URL-nya dan tempel di layar Pengaturan, bagian Ekstensi, menu Tambah repository.',
+      en: 'Open the Rout Watch page, then use Auto install from a phone that already has Rout Cloud, or copy the URL and paste it in Settings, under Extensions, in the Add repository field.'
     },
     tautan: { ke: '/extensions/rout-watch/', teks: { id: 'Halaman Rout Watch', en: 'Rout Watch page' } }
   },

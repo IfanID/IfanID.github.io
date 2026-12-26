@@ -34,7 +34,7 @@ const jenisKelas: Record<string, string> = {
   tanya: 'bg-teal-500/10 text-teal-500'
 }
 
-const saran = ['manga', 'cloudstream', 'komik', 'rout', 'android']
+const saran = ['manga', 'rout cloud', 'komik', 'rout', 'android']
 
 watch(terbuka, (nilai) => {
   const dialog = akar.value

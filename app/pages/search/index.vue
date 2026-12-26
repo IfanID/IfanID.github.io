@@ -60,7 +60,7 @@ const metaJenis: Record<JenisHasil, { kelas: string; Ikon: unknown }> = {
   tanya: { kelas: 'bg-teal-500/10 text-teal-500', Ikon: HelpCircle }
 }
 
-const saran = ['rout', 'rout nook', 'cloudstream', 'mihon', 'komikku', 'ekstensi']
+const saran = ['rout', 'rout nook', 'rout cloud', 'mihon', 'komikku', 'ekstensi']
 
 const bagian = computed(() =>
   daftarKartu.map((kartu) => ({

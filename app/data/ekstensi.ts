@@ -36,12 +36,12 @@ export interface HalamanEkstensi {
 export const ekstensiHalaman: Record<string, HalamanEkstensi> = {
   'rout-watch': {
     ringkas: {
-      id: 'Empat sumber streaming subtitle Indonesia yang dipasang lewat satu repo Cloudstream.',
-      en: 'Four Indonesian-subtitle streaming sources installed through one Cloudstream repo.'
+      id: 'Empat sumber streaming subtitle Indonesia yang dipasang lewat satu repo Rout Cloud.',
+      en: 'Four Indonesian-subtitle streaming sources installed through one Rout Cloud repo.'
     },
     tentang: {
-      id: 'Repo ini adalah repo publik ekstensi Cloudstream, tempat berkas yang dibaca Cloudstream dikumpulkan: repo.json, plugins.json, dan berkas .cs3 tiap modul. Semuanya dihasilkan oleh tools/publish-repo.sh dari repo kode sumber, jadi isi repo ini jangan disunting manual — perubahan ditulis di repo sumber, lalu repo ini diterbitkan ulang.',
-      en: 'This is a public Cloudstream extension repo, where the files Cloudstream reads are collected: repo.json, plugins.json, and a .cs3 file per module. All of them are produced by tools/publish-repo.sh from the source repo, so nothing here should be edited by hand — changes go into the source repo, then this repo is published again.'
+      id: 'Repo ini adalah repo publik ekstensi Rout Cloud, tempat berkas yang dibaca Rout Cloud dikumpulkan: repo.json, plugins.json, dan berkas .cs3 tiap modul. Semuanya dihasilkan oleh tools/publish-repo.sh dari repo kode sumber, jadi isi repo ini jangan disunting manual — perubahan ditulis di repo sumber, lalu repo ini diterbitkan ulang.',
+      en: 'This is a public Rout Cloud extension repo, where the files Rout Cloud reads are collected: repo.json, plugins.json, and a .cs3 file per module. All of them are produced by tools/publish-repo.sh from the source repo, so nothing here should be edited by hand — changes go into the source repo, then this repo is published again.'
     },
     modulJudul: { id: 'Modul', en: 'Modules' },
     modul: [
@@ -76,8 +76,8 @@ export const ekstensiHalaman: Record<string, HalamanEkstensi> = {
     ],
     pasangJudul: { id: 'Cara memasang', en: 'How to install' },
     pasangIsi: {
-      id: 'Pakai tombol Pasang otomatis dari ponsel yang sudah terpasang Cloudstream, atau salin alamatnya lalu tempel di layar Pengaturan, bagian Ekstensi, menu Tambah repository.',
-      en: 'Use Auto install from a phone that already has Cloudstream, or copy the address and paste it in Settings, under Extensions, in the Add repository field.'
+      id: 'Pakai tombol Pasang otomatis dari ponsel yang sudah terpasang Rout Cloud, atau salin alamatnya lalu tempel di layar Pengaturan, bagian Ekstensi, menu Tambah repository.',
+      en: 'Use Auto install from a phone that already has Rout Cloud, or copy the address and paste it in Settings, under Extensions, in the Add repository field.'
     },
     tautanJudul: { id: 'Tautan', en: 'Links' },
     sumber: 'https://github.com/IfanID/rout-watch-ext-source',

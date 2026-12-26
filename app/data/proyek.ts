@@ -166,8 +166,8 @@ export const daftarKartu: Kartu[] = [
     nama: { id: 'Ekstensi', en: 'Extensions' },
     halaman: '/extensions/',
     keterangan: {
-      id: 'Sumber untuk Cloudstream serta Komikku dan Mihon.',
-      en: 'Sources for Cloudstream, Komikku, and Mihon.'
+      id: 'Sumber untuk Rout Cloud serta Komikku dan Mihon.',
+      en: 'Sources for Rout Cloud, Komikku, and Mihon.'
     },
     ikon: '/ikon/category-extensions.svg'
   },
@@ -704,20 +704,20 @@ export const daftarProyek: Proyek[] = [
     nama: 'Rout Watch',
     slug: 'rout-watch',
     jenis: {
-      id: 'Repo ekstensi Cloudstream',
-      en: 'Cloudstream extension repo'
+      id: 'Repo ekstensi Rout Cloud',
+      en: 'Rout Cloud extension repo'
     },
     bahasa: '',
     keterangan: {
-      id: 'Sumber streaming subtitle Indonesia untuk Cloudstream.',
-      en: 'An Indonesian subtitle streaming source for Cloudstream.'
+      id: 'Sumber streaming subtitle Indonesia untuk Rout Cloud.',
+      en: 'An Indonesian subtitle streaming source for Rout Cloud.'
     },
     halaman: '/extensions/rout-watch/',
     repo: 'https://github.com/IfanID/rout-watch-ext',
     pasang: {
       salin: 'https://ifanid.github.io/rout-watch-ext/repo.json',
-      otomatis: 'cloudstreamrepo://ifanid.github.io/rout-watch-ext/repo.json',
-      aplikasi: { id: 'Cloudstream', en: 'Cloudstream' }
+      otomatis: 'routrepo://ifanid.github.io/rout-watch-ext/repo.json',
+      aplikasi: { id: 'Rout Cloud', en: 'Rout Cloud' }
     },
     dasar: null,
     ikon: '/ikon/rout-watch-ext.png',
