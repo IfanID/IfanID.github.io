@@ -35,8 +35,8 @@ export const daftarTanyaJawab: TanyaJawab[] = [
       en: 'Which apps are part of Rout?'
     },
     jawab: {
-      id: 'Enam aplikasi: Rout Nook, Rout, Rout Cloud, Rout Gram, Rout Harbor, dan Rout Navi. Masing-masing punya halaman penjelasan yang memuat jenis, bahasa, dasar kodenya, dan tautan repo.',
-      en: 'Six apps: Rout Nook, Rout, Rout Cloud, Rout Gram, Rout Harbor, and Rout Navi. Each has a page with its type, language, code base, and repo link.'
+      id: 'Tujuh aplikasi: Rout Nook, Rout, Rout Cloud, Rout Air, Rout Gram, Rout Harbor, dan Rout Navi. Masing-masing punya halaman penjelasan yang memuat jenis, bahasa, dasar kodenya, dan tautan repo.',
+      en: 'Seven apps: Rout Nook, Rout, Rout Cloud, Rout Air, Rout Gram, Rout Harbor, and Rout Navi. Each has a page with its type, language, code base, and repo link.'
     },
     tautan: { ke: '/software/', teks: { id: 'Daftar aplikasi', en: 'App list' } }
   },

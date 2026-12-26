@@ -3,15 +3,14 @@
  *
  * Semua nilai di sini diambil dari repo GitHub IfanID, bukan dikarang: jenis
  * dan keterangan dari deskripsi atau README repo, bahasa dari data bahasa
- * GitHub. Proyek privat (Rout DLD, RoutAir, ViuSub) tidak masuk karena tidak
- * punya alamat publik untuk ditautkan.
+ * GitHub. Proyek yang tidak ditampilkan (Rout DLD dan ViuSub) tidak masuk.
  *
  * Karya aplikasi beralamat di /software/<slug>/ dan karya ekstensi di
  * /extensions/<slug>/, sementara daftar bagiannya berdiri di /software/
- * dan /extensions/. Tiga aplikasi repo-nya masih privat, yaitu Rout Nook,
- * Rout, dan Rout Cloud, jadi repo-nya null dan tombol kode sumbernya tidak
- * tampil. Isi halaman Rout Nook lebih lengkap dari proyek lain karena halaman
- * itu yang dinilai peninjau izin Google.
+ * dan /extensions/. Empat aplikasi repo-nya masih privat, yaitu Rout Nook,
+ * Rout, Rout Cloud, dan Rout Air, jadi repo-nya null dan tombol kode
+ * sumbernya tidak tampil. Isi halaman Rout Nook lebih lengkap dari proyek lain
+ * karena halaman itu yang dinilai peninjau izin Google.
  *
  * Semua teks yang menjelaskan proyek disimpan dua bahasa di sini, bukan di
  * berkas bahasa i18n: isinya menempel pada datanya, jadi satu proyek beserta
@@ -23,7 +22,8 @@
  * kolase dari empat sumber yang disebut README-nya. Rout Harbor belum punya
  * ikon sendiri, jadi yang dipakai ikon bawaan Mister Download Manager yang
  * masih terbawa di repo fork-nya. Rout Cloud juga masih memakai ikon launcher
- * bawaan CloudStream yang terbawa di repo fork-nya.
+ * bawaan CloudStream yang terbawa di repo fork-nya, sedangkan Rout Air memakai
+ * logo di docs/logo.svg yang disalin jadi 128x128.
  *
  * Dua repo ekstensi menunjuk repo publiknya di GitHub (rout-watch-ext dan
  * rout-ext), bukan repo kode sumbernya. */
@@ -698,6 +698,113 @@ export const daftarProyek: Proyek[] = [
     ],
     dasar: { id: 'CloudStream', en: 'CloudStream' },
     ikon: '/ikon/rout-cloud.png',
+    bagian: 'aplikasi'
+  },
+  {
+    nama: 'Rout Air',
+    slug: 'rout-air',
+    jenis: { id: 'Aplikasi Android', en: 'Android app' },
+    bahasa: 'Kotlin',
+    keterangan: {
+      id: 'Perekam layar bergaya OBS Studio: adegan multi-sumber, mixer audio, siaran RTMP, dan kamera dari HP lain.',
+      en: 'An OBS Studio-style screen recorder: multi-source scenes, an audio mixer, RTMP streaming, and a camera fed from another phone.'
+    },
+    halaman: '/software/rout-air/',
+    repo: null,
+    tentang: {
+      id: 'Perekam layar Android yang disusun seperti OBS Studio, dengan antarmuka Jetpack Compose dan Material You. Adegan bisa memuat beberapa sumber sekaligus (layar, gambar, teks, warna, media, peramban, slide show, kamera, dan audio), lengkap dengan posisi, skala, rotasi, dan crop. Rekaman disimpan sebagai MP4 H.264 dengan audio AAC, dan live RTMP memakai encoder yang sama, jadi merekam dan menyiarkan bisa berjalan bersamaan. Audio ditangani mixer bergaya OBS dengan audio internal, mikrofon, dan kanal per aplikasi. Sumber kamera datang dari aplikasi RoutAirCam di HP kedua lewat Wi-Fi lokal, karena Rout Air sendiri tidak memakai kamera perangkat.',
+      en: 'An Android screen recorder laid out like OBS Studio, with a Jetpack Compose and Material You interface. A scene can hold several sources at once (screen, image, text, colour, media, browser, slide show, camera, and audio), with position, scale, rotation, and crop. Recordings are saved as MP4 H.264 with AAC audio, and live RTMP uses the same encoder, so recording and streaming can run together. Audio runs through an OBS-style mixer with internal audio, a microphone, and per-app channels. The camera source comes from the RoutAirCam app on a second phone over the local network, since Rout Air itself does not use the device camera.'
+    },
+    fitur: [
+      {
+        judul: { id: 'Rekaman', en: 'Recording' },
+        butir: [
+          {
+            id: 'Rekam layar ke MP4 H.264 dengan audio internal dan mikrofon, berjalan di foreground service dengan notifikasi.',
+            en: 'Records the screen to MP4 H.264 with internal audio and a microphone, running in a foreground service with a notification.'
+          },
+          {
+            id: 'Video ditulis sebagai segmen 5 menit di penyimpanan privat lalu digabung ke galeri saat berhenti; segmen yang sudah selesai bisa dipulihkan bila proses mati.',
+            en: 'Video is written as five-minute segments in private storage, then joined into the gallery when you stop; finished segments can be recovered if the process dies.'
+          },
+          {
+            id: 'Jeda dan lanjutkan tanpa memutus sesi, dengan statistik ukuran berkas, bitrate, jumlah frame, dan frame yang gagal.',
+            en: 'Pause and resume without ending the session, with live statistics for file size, bitrate, frame count, and dropped frames.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Studio Mode', en: 'Studio Mode' },
+        butir: [
+          {
+            id: 'Dua panel, Pratinjau (mentah) untuk menyunting dan Program (siaran) untuk keluaran yang direkam; tombol Transisi memindahkan hasilnya.',
+            en: 'Two panels, Preview (raw) for editing and Program (broadcast) for the recorded output; the Transition button moves the result across.'
+          },
+          {
+            id: 'Transisi potong langsung, fade warna, silang, geser, sapu, sapu mask, dan stinger, masing-masing dengan durasi, arah, dan kurva kecepatan.',
+            en: 'Cut, colour fade, cross, slide, wipe, mask wipe, and stinger transitions, each with its own duration, direction, and speed curve.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Adegan dan audio', en: 'Scenes and audio' },
+        butir: [
+          {
+            id: 'Sumber berlapis: layar, gambar, teks, warna, media, peramban, slide show, kamera, audio input dan output, serta grup.',
+            en: 'Layered sources: screen, image, text, colour, media, browser, slide show, camera, audio input and output, and groups.'
+          },
+          {
+            id: 'Mixer bergaya OBS dengan fader -96 sampai 0 dB, meter L/R, mute, monitoring, dan kanal per aplikasi.',
+            en: 'An OBS-style mixer with a -96 to 0 dB fader, L/R meters, mute, monitoring, and per-app channels.'
+          },
+          {
+            id: 'Filter per kanal: gain, noise gate, compressor, limiter, inversi polaritas, penyaring derau RNNoise, dan equalizer tiga band.',
+            en: 'Per-channel filters: gain, noise gate, compressor, limiter, polarity invert, RNNoise suppression, and a three-band equalizer.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Siaran', en: 'Streaming' },
+        butir: [
+          {
+            id: 'RTMP dan RTMPS dari encoder yang sama dengan rekaman, sambung ulang otomatis, dan sampai tiga tujuan tambahan dengan kunci stream sendiri.',
+            en: 'RTMP and RTMPS from the same encoder as the recording, automatic reconnects, and up to three extra destinations with their own stream keys.'
+          },
+          {
+            id: 'Arsip lokal berjalan otomatis selama siaran, dan overlay live memuat obrolan YouTube serta jumlah penonton setelah login Google.',
+            en: 'A local archive runs during the stream, and the live overlay shows YouTube chat and the viewer count after signing in to Google.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Kamera dari HP lain', en: 'Camera from another phone' },
+        butir: [
+          {
+            id: 'Sumber kamera menerima H.264 lewat TCP dari aplikasi RoutAirCam, dengan port bawaan 3333.',
+            en: 'The camera source receives H.264 over TCP from the RoutAirCam app, on port 3333 by default.'
+          },
+          {
+            id: 'Hanya video yang didukung; audio dari sumber kamera belum ada.',
+            en: 'Only video is supported; audio from the camera source is not there yet.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Persyaratan', en: 'Requirements' },
+        butir: [
+          {
+            id: 'Android 12 (API 31) atau lebih baru.',
+            en: 'Android 12 (API 31) or newer.'
+          },
+          {
+            id: 'Izin rekam layar dan mikrofon, ditambah izin overlay serta tanpa batas baterai untuk overlay dan siaran.',
+            en: 'Screen recording and microphone permissions, plus overlay and battery optimisation exemptions for overlays and streaming.'
+          }
+        ]
+      }
+    ],
+    dasar: null,
+    ikon: '/ikon/rout-air.png',
     bagian: 'aplikasi'
   },
   {
