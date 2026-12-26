@@ -8,10 +8,10 @@
  *
  * Karya aplikasi beralamat di /software/<slug>/ dan karya ekstensi di
  * /extensions/<slug>/, sementara daftar bagiannya berdiri di /software/
- * dan /extensions/. Dua aplikasi repo-nya masih privat, yaitu Rout Nook dan
- * Rout, jadi repo-nya null dan tombol kode sumbernya tidak tampil. Isi halaman
- * Rout Nook lebih lengkap dari proyek lain karena halaman itu yang dinilai
- * peninjau izin Google.
+ * dan /extensions/. Tiga aplikasi repo-nya masih privat, yaitu Rout Nook,
+ * Rout, dan Rout Cloud, jadi repo-nya null dan tombol kode sumbernya tidak
+ * tampil. Isi halaman Rout Nook lebih lengkap dari proyek lain karena halaman
+ * itu yang dinilai peninjau izin Google.
  *
  * Semua teks yang menjelaskan proyek disimpan dua bahasa di sini, bukan di
  * berkas bahasa i18n: isinya menempel pada datanya, jadi satu proyek beserta
@@ -22,7 +22,8 @@
  * 128x128 di public/ikon. Rout Ext tidak punya ikon tunggal, jadi ikonnya
  * kolase dari empat sumber yang disebut README-nya. Rout Harbor belum punya
  * ikon sendiri, jadi yang dipakai ikon bawaan Mister Download Manager yang
- * masih terbawa di repo fork-nya.
+ * masih terbawa di repo fork-nya. Rout Cloud juga masih memakai ikon launcher
+ * bawaan CloudStream yang terbawa di repo fork-nya.
  *
  * Dua repo ekstensi menunjuk repo publiknya di GitHub (rout-watch-ext dan
  * rout-ext), bukan repo kode sumbernya. */
@@ -615,6 +616,88 @@ export const daftarProyek: Proyek[] = [
     ],
     dasar: { id: 'Prism File Explorer', en: 'Prism File Explorer' },
     ikon: '/ikon/rout-navi.png',
+    bagian: 'aplikasi'
+  },
+  {
+    nama: 'Rout Cloud',
+    slug: 'rout-cloud',
+    jenis: { id: 'Aplikasi Android', en: 'Android app' },
+    bahasa: 'Kotlin',
+    keterangan: {
+      id: 'Pemusat media berbasis ekstensi, turunan CloudStream yang bisa terpasang berdampingan dengan CloudStream resmi.',
+      en: 'An extension-based media centre, forked from CloudStream, that installs alongside the official CloudStream.'
+    },
+    halaman: '/software/rout-cloud/',
+    repo: null,
+    tentang: {
+      id: 'Pemusat media Android yang memutar video dari ekstensi yang dipasang sendiri, turunan dari CloudStream. Paket aplikasinya com.rout.cloud, jadi Rout Cloud bisa terpasang berdampingan dengan CloudStream resmi tanpa saling menimpa, termasuk folder plugin lokalnya. Skema tautannya memakai awalan rout, seperti routplayer:// untuk memutar satu alamat video dan routrepo:// untuk menambah repo ekstensi. Layar unduhan disusun ulang: mengetuk kartu membuka panel detail, baris unduhan diberi warna menurut status, dan persen serta kecepatan ikut bergerak tanpa memuat ulang daftar. Aplikasi belum membawa sumber video sendiri, jadi ekstensi perlu dipasang lebih dulu.',
+      en: 'An Android media centre that plays video from extensions you install, forked from CloudStream. Its package is com.rout.cloud, so Rout Cloud installs alongside the official CloudStream without replacing it, including its own local plugin folder. Its link schemes use the rout prefix, such as routplayer:// to play a single video address and routrepo:// to add an extension repo. The download screen was reworked: tapping a card opens a detail panel, download rows are coloured by status, and percentages and speeds keep moving without reloading the list. The app carries no video sources of its own, so extensions have to be installed first.'
+    },
+    fitur: [
+      {
+        judul: { id: 'Ekstensi dan repo', en: 'Extensions and repos' },
+        butir: [
+          {
+            id: 'Repo ekstensi dipasang lewat tautan routrepo:// atau dengan menempelkan alamatnya di pengaturan.',
+            en: 'Extension repos are added through a routrepo:// link or by pasting their address in settings.'
+          },
+          {
+            id: 'Folder plugin lokalnya terpisah dari CloudStream, jadi kedua aplikasi tidak saling menimpa.',
+            en: 'Its local plugin folder is separate from CloudStream, so the two apps do not overwrite each other.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Unduhan', en: 'Downloads' },
+        butir: [
+          {
+            id: 'Mengetuk kartu unduhan membuka panel detail berisi ringkasan dan tabel per bagian, sedangkan hapus memakai dialog sendiri.',
+            en: 'Tapping a download card opens a detail panel with a summary and section tables, while deleting goes through its own dialog.'
+          },
+          {
+            id: 'Baris dan kepala seri diberi warna menurut status: hijau selesai, biru ada progres, abu belum mulai.',
+            en: 'Rows and series headers are coloured by status: green when finished, blue when in progress, grey before it starts.'
+          },
+          {
+            id: 'Persen dan kecepatan pada baris unduhan ikut berjalan tanpa memuat ulang daftar.',
+            en: 'Percentages and speeds on the download row keep moving without reloading the list.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Pemutar dari tautan', en: 'Player from a link' },
+        butir: [
+          {
+            id: 'Skema routplayer:// membuka pemutar Rout Cloud langsung dari tautan video di luar aplikasi.',
+            en: 'The routplayer:// scheme opens the Rout Cloud player straight from a video link outside the app.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Pembaruan', en: 'Updates' },
+        butir: [
+          {
+            id: 'Pembaruan APK diperiksa dari rilis di repo Rout Cloud sendiri, dengan varian pre-release yang terpisah.',
+            en: 'APK updates are checked against releases in the Rout Cloud repo itself, with a separate pre-release variant.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Persyaratan', en: 'Requirements' },
+        butir: [
+          {
+            id: 'Android 12 (API 31) atau lebih baru.',
+            en: 'Android 12 (API 31) or newer.'
+          },
+          {
+            id: 'Butuh ekstensi untuk memutar video, karena aplikasi tidak membawa sumber sendiri.',
+            en: 'Extensions are required to play video, since the app carries no sources of its own.'
+          }
+        ]
+      }
+    ],
+    dasar: { id: 'CloudStream', en: 'CloudStream' },
+    ikon: '/ikon/rout-cloud.png',
     bagian: 'aplikasi'
   },
   {
