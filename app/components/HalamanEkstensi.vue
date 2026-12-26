@@ -4,8 +4,8 @@ import { bagianProyek, proyekBagian, proyekSlug, repoVisibilitas, type Proyek } 
 import { ekstensiHalaman, type HalamanEkstensi } from '~/data/ekstensi'
 
 /* Badan halaman repo ekstensi, mengikuti ExtensionDetailPage Miyomi:
- * jalan kembali, kepala dengan ikon dan nama, blok pasang, lalu daftar modul
- * dan tautan. Dipakai rute /extensions/<slug>/.
+ * jalan kembali, kepala dengan ikon dan nama, blok pasang, lalu kartu Tentang,
+ * daftar modul, dan tautan. Dipakai rute /extensions/<slug>/.
  *
  * Nilai Miyomi yang butuh server (rating, status pembaruan, aplikasi serasi
  * otomatis) tidak dipakai; yang ditampilkan hanya data yang benar-benar ada
@@ -88,6 +88,11 @@ const barisJenis = computed(() => `${t('detail.repoEkstensi')} · ${teks(pasang.
           {{ teks(halaman.tautanSumber) }}
         </a>
       </div>
+    </section>
+
+    <section class="v5-about">
+      <h2>{{ t('detail.tentangRepo') }}</h2>
+      <p class="v5-teks">{{ teks(halaman.tentang) }}</p>
     </section>
 
     <section class="v5-about">

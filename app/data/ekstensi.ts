@@ -20,6 +20,8 @@ export interface ModulEkstensi {
 
 export interface HalamanEkstensi {
   ringkas: Teks
+  /** Penjelasan repo-nya: isi, cara berkas dihasilkan, dan catatan penting. */
+  tentang: Teks
   modulJudul: Teks
   modul: ModulEkstensi[]
   pasangJudul: Teks
@@ -36,6 +38,10 @@ export const ekstensiHalaman: Record<string, HalamanEkstensi> = {
     ringkas: {
       id: 'Empat sumber streaming subtitle Indonesia yang dipasang lewat satu repo Cloudstream.',
       en: 'Four Indonesian-subtitle streaming sources installed through one Cloudstream repo.'
+    },
+    tentang: {
+      id: 'Repo ini adalah repo publik ekstensi Cloudstream, tempat berkas yang dibaca Cloudstream dikumpulkan: repo.json, plugins.json, dan berkas .cs3 tiap modul. Semuanya dihasilkan oleh tools/publish-repo.sh dari repo kode sumber, jadi isi repo ini jangan disunting manual — perubahan ditulis di repo sumber, lalu repo ini diterbitkan ulang.',
+      en: 'This is a public Cloudstream extension repo, where the files Cloudstream reads are collected: repo.json, plugins.json, and a .cs3 file per module. All of them are produced by tools/publish-repo.sh from the source repo, so nothing here should be edited by hand — changes go into the source repo, then this repo is published again.'
     },
     modulJudul: { id: 'Modul', en: 'Modules' },
     modul: [
@@ -85,6 +91,10 @@ export const ekstensiHalaman: Record<string, HalamanEkstensi> = {
     ringkas: {
       id: 'Tujuh sumber komik Indonesia yang dipasang lewat satu repo ekstensi Komikku dan Mihon.',
       en: 'Seven Indonesian comic sources installed through one Komikku and Mihon extension repo.'
+    },
+    tentang: {
+      id: 'Repo ini mengumpulkan APK ekstensi beserta daftar isinya dalam index.json, ditambah ikon dan berkas pendukung untuk Komikku dan Mihon. Kiryuu dan Komikcast bertanda ContentWarning.MIXED, jadi keduanya hanya tampil bila opsi menampilkan sumber NSFW diaktifkan di pengaturan aplikasi. Semua berkas dihasilkan oleh task publishRepo dari repo kode sumber, jadi jangan disunting manual.',
+      en: 'This repo collects the extension APKs with their list in index.json, plus icons and supporting files for Komikku and Mihon. Kiryuu and Komikcast are tagged ContentWarning.MIXED, so they only appear when the option to show NSFW sources is on in the app settings. Every file is produced by the publishRepo task from the source repo and is not edited by hand.'
     },
     modulJudul: { id: 'Modul', en: 'Modules' },
     modul: [

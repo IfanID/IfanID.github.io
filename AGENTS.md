@@ -143,6 +143,11 @@ Berkas ini hanya menambah hal khas proyek ini.
   Tombol kembali memakai `app/components/TombolKembali.vue` dan lencana kecil
   memakai `app/components/LencanaTanda.vue` (hanya untuk status repo, bukan
   jenis atau bahasa). Menambah proyek cukup di `app/data/proyek.ts`.
+- Isi halaman aplikasi di luar kepala ditulis dari README repo masing-masing,
+  bukan dikarang: kartu "Tentang aplikasi" (`tentang`) menjelaskan aplikasinya
+  dan kartu "Fitur" (`fitur`, kelompok berjudul) memuat butirnya. Keduanya
+  opsional, dan halaman tidak menyisakan kartu kosong bila isiannya tidak ada;
+  Rout Gram hanya punya `tentang` karena README-nya tidak memuat daftar fitur.
 - Halaman informasi tanpa daftar sendiri memakai gaya Miyomi `info.css`
   (kelas `.mi-*`): Tanya jawab dari `app/data/faq.ts`, Blog dari
   `app/data/blog.ts`, dan kebijakan privasi situs dari `app/data/privasi.ts`.
@@ -151,11 +156,12 @@ Berkas ini hanya menambah hal khas proyek ini.
   dipasang ada di halaman Dukung, yaitu kanal dukungan resmi Trakteer
   (`https://trakteer.id/rout/gift`); halaman Kontribusi dan Usulan panduan
   tidak memasang tautan pembayaran, dan tidak ada kotak isian yang dikarang.
-- Isi tiap halaman repo ekstensi (ringkasan, daftar modul, cara memasang,
-  tautan kode sumber) ada di `app/data/ekstensi.ts`, dan daftar panduan di
-  `app/data/panduan.ts` (untuk sekarang kosong). Alamat repo yang disalin
-  pengunjung dan tautan skema pemasangannya tetap di `app/data/proyek.ts`
-  supaya tidak ada dua tempat yang menyimpan alamat yang sama.
+- Isi tiap halaman repo ekstensi (ringkasan, penjelasan repo, daftar modul,
+  cara memasang, tautan kode sumber) ada di `app/data/ekstensi.ts`, dan daftar
+  panduan di `app/data/panduan.ts` (untuk sekarang kosong). Alamat repo yang
+  disalin pengunjung dan tautan skema pemasangannya tetap di
+  `app/data/proyek.ts` supaya tidak ada dua tempat yang menyimpan alamat yang
+  sama.
 - `/software/rout-nook/` punya halaman sendiri (gaya `v5-detail`, dengan fakta
   izin Google dan strip tangkapan layar `.app-shots`) karena itulah halaman
   aplikasi yang dinilai peninjau Google. Isi teksnya ada di

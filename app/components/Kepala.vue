@@ -235,15 +235,6 @@ watch(() => rute.path, () => {
       </div>
 
       <div class="md:hidden flex items-center gap-1">
-        <button
-          v-if="rute.path !== '/'"
-          type="button"
-          class="p-3 text-[var(--text-secondary)] hover:text-[var(--brand)] transition-colors"
-          :aria-label="t('menu.search')"
-          @click="bukaCari"
-        >
-          <Search class="w-5 h-5" />
-        </button>
         <PemilihBahasa />
         <PemilihTema />
       </div>

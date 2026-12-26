@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { ExternalLink, GitFork } from 'lucide-vue-next'
+import { Download, ExternalLink, GitFork } from 'lucide-vue-next'
 import { bagianProyek, proyekBagian, repoVisibilitas, type Proyek } from '~/data/proyek'
 
 /* Badan halaman penjelasan aplikasi, mengikuti AppDetailPage Miyomi: jalan
- * kembali, kepala berisi ikon, nama, ringkasan, dan tombol repo, lalu karya
- * lain di bagian yang sama.
+ * kembali, kepala berisi ikon, nama, ringkasan, dan tombol repo, lalu isi
+ * aplikasinya, dan karya lain di bagian yang sama.
  *
  * Nilai Miyomi yang butuh server (rating komunitas, tangkapan layar, meta
- * rilis GitHub, jumlah unduhan) tidak ada di sini. Ringkasannya hanya ditulis
- * sekali di kepala, jadi kartu "Tentang" yang mengulanginya beserta fakta yang
- * sudah tampil di baris meta tidak lagi dipakai. Dipakai rute /software/<slug>/. */
+ * rilis GitHub, jumlah unduhan) tidak ada di sini. Kartu "Tentang" memuat
+ * penjelasan panjang dari README repo, jadi ringkasan di kepala tetap satu
+ * kalimat dan isi README tidak diulang di sana. Dipakai rute /software/<slug>/.
+ *
+ * Proyek yang sudah punya rilis berisi APK menampilkan tautan unduh langsung
+ * lebih dulu, jadi pengunjung tidak perlu membuka repo hanya untuk mengambil
+ * berkasnya. Repo tetap ada sebagai jalan kedua. */
 const props = defineProps<{ proyek: Proyek }>()
 
 const { t } = useI18n()
@@ -31,6 +35,10 @@ const barisJenis = computed(() =>
 )
 
 const labelBagian = computed(() => t(`bagian.${props.proyek.bagian}`))
+
+/* Nama berkas diambil dari akhir alamatnya, jadi yang tampil persis nama
+ * unduhan di GitHub dan tidak bisa berbeda dari tautannya. */
+const namaBerkas = (url: string) => decodeURIComponent(url.split('/').pop() ?? url)
 </script>
 
 <template>
@@ -59,8 +67,24 @@ const labelBagian = computed(() => t(`bagian.${props.proyek.bagian}`))
       </div>
       <p class="v5-summary">{{ teks(proyek.keterangan) }}</p>
 
+      <div v-if="proyek.unduh?.versi.length" class="v5-unduh">
+        <p class="v5-unduh__judul">{{ t('detail.unduh') }}</p>
+        <a
+          v-for="versi in proyek.unduh.versi"
+          :key="versi.url"
+          class="v5-unduh__berkas"
+          :href="versi.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Download :size="18" aria-hidden />
+          <span class="v5-unduh__nama">{{ namaBerkas(versi.url) }}</span>
+          <span v-if="versi.utama" class="v5-unduh__utama">{{ t('detail.utama') }}</span>
+        </a>
+      </div>
+
       <a
-        v-if="proyek.repo"
+        v-if="proyek.repo && !proyek.unduh?.versi.length"
         class="v5-primary"
         :href="proyek.repo"
         target="_blank"
@@ -70,10 +94,66 @@ const labelBagian = computed(() => t(`bagian.${props.proyek.bagian}`))
         {{ t('detail.sumber') }}
       </a>
 
+      <div v-if="proyek.repo && proyek.unduh?.versi.length" class="v5-links v5-links--polos">
+        <a :href="proyek.repo" target="_blank" rel="noopener noreferrer">
+          <ExternalLink :size="16" aria-hidden />
+          {{ t('detail.sumber') }}
+        </a>
+      </div>
+
       <div v-if="proyek.dasar" class="v5-fork">
         <GitFork :size="17" aria-hidden />
         <span>{{ t('detail.dasar') }} {{ teks(proyek.dasar) }}</span>
       </div>
+    </section>
+
+    <!-- Isi aplikasi: penjelasan panjang dari README, lalu kelompok fiturnya.
+         Keduanya kartu sendiri, terpisah dari tombol unduh. -->
+    <section v-if="proyek.tentang" class="v5-about">
+      <h2>{{ t('detail.tentangJudul') }}</h2>
+      <p class="v5-teks">{{ teks(proyek.tentang) }}</p>
+    </section>
+
+    <section v-if="proyek.fitur?.length" class="v5-about">
+      <h2>{{ t('detail.fiturJudul') }}</h2>
+      <div class="v5-fitur">
+        <div v-for="kelompok in proyek.fitur" :key="kelompok.judul.id" class="v5-fitur__kelompok">
+          <h3>{{ teks(kelompok.judul) }}</h3>
+          <ul class="v5-fitur__butir">
+            <li v-for="butir in kelompok.butir" :key="butir.id">{{ teks(butir) }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keterangan versi berdiri di kartu sendiri, terpisah dari tombol unduh:
+         tombolnya tetap ringkas, sedangkan mesin, ukuran, dan format bisa
+         dibaca sebagai perbandingan. -->
+    <section v-if="proyek.unduh?.versi.length" class="v5-about">
+      <h2>{{ t('detail.versiJudul') }}</h2>
+      <div class="v5-versi">
+        <div v-for="versi in proyek.unduh.versi" :key="versi.nama" class="v5-versi__item">
+          <h3 class="v5-versi__nama">
+            {{ versi.nama }}
+            <span v-if="versi.utama" class="v5-versi__utama">{{ t('detail.utama') }}</span>
+          </h3>
+          <dl class="v5-versi__fakta">
+            <div>
+              <dt>{{ t('detail.mesin') }}</dt>
+              <dd>{{ versi.mesin }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('detail.ukuran') }}</dt>
+              <dd>{{ versi.ukuran }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('detail.format') }}</dt>
+              <dd>{{ teks(versi.format) }}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <p class="v5-versi__catatan">{{ teks(proyek.unduh.catatan) }}</p>
     </section>
 
     <section v-if="terkait.length" class="v5-more">

@@ -202,6 +202,169 @@ a.v5-fork:hover span { text-decoration: underline; }
   line-height: 1.5;
 }
 
+/* Tombol unduh APK langsung: satu baris per berkas, cukup nama berkasnya.
+ * Keterangan versi tidak ditempel di sini; ia berdiri di kartu sendiri di
+ * bawah kepala halaman. */
+.v5-unduh {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 34rem);
+  margin-top: 4px;
+  text-align: left;
+}
+@media (max-width: 520px) {
+  .v5-unduh { grid-template-columns: 1fr; }
+}
+.v5-unduh__judul {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+  color: var(--text-secondary);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.v5-unduh__berkas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--divider);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--brand) 10%, var(--chip-bg));
+}
+.v5-unduh__berkas:hover { border-color: var(--brand); }
+.v5-unduh__berkas svg { flex: none; color: var(--brand); }
+.v5-unduh__nama {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+/* Penanda versi utama: kecil, menempel di sebelah nama berkas. */
+.v5-unduh__utama {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font-size: .625rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* Paragraf penjelasan aplikasi di kartu Tentang. */
+.v5-teks {
+  color: var(--text-secondary);
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+
+/* Daftar fitur: dua kolom mulai layar 768px, tiap kelompok punya judul kecil
+ * dan butir bergaris. Butirnya pendek supaya tetap terbaca di layar sempit. */
+.v5-fitur {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .v5-fitur { grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+}
+.v5-fitur__kelompok h3 {
+  margin-bottom: 6px;
+  color: var(--text-primary);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.v5-fitur__butir {
+  display: grid;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.v5-fitur__butir li {
+  padding-inline-start: 14px;
+  position: relative;
+}
+.v5-fitur__butir li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* Kartu keterangan versi: dua kolom perbandingan mulai layar 640px, dan
+ * dipisah garis supaya tiap versi tetap terbaca sebagai satu kelompok. */
+.v5-versi {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .v5-versi { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+.v5-versi__item + .v5-versi__item {
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+@media (min-width: 640px) {
+  .v5-versi__item + .v5-versi__item {
+    padding-top: 0;
+    padding-inline-start: 24px;
+    border-top: 0;
+    border-inline-start: 1px solid var(--divider);
+  }
+}
+.v5-versi__nama {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.v5-versi__utama {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font-size: .625rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.v5-versi__fakta {
+  display: grid;
+  gap: 6px;
+  font-size: .8125rem;
+}
+.v5-versi__fakta > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 8px;
+}
+.v5-versi__fakta dt { color: var(--text-secondary); }
+.v5-versi__fakta dd {
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+.v5-versi__catatan {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+  color: var(--text-secondary);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
 /* Kumpulan tautan. Di kartu Tentang (Rout Nook) mereka tombol berbingkai;
  * di kepala ekstensi mereka baris tautan biasa tepat di bawah garis pemisah. */
 .v5-links {
@@ -239,6 +402,18 @@ a.v5-fork:hover span { text-decoration: underline; }
   border: 0;
   background: none;
 }
+
+/* Tautan kedua di kepala aplikasi yang sudah punya unduhan langsung: baris
+ * teks biasa, supaya tidak bersaing dengan tombol unduh di atasnya. */
+.v5-hero .v5-links--polos a {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding-inline: 6px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+}
+.v5-hero .v5-links--polos a:hover { color: var(--brand); text-decoration: underline; }
 
 @media (min-width: 768px) {
   .v5-install[data-count="3"] { width: min(100%, 36rem); }

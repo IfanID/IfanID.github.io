@@ -47,6 +47,47 @@ export interface Pasang {
   aplikasi: Teks
 }
 
+/* Satu versi APK yang bisa diunduh langsung dari situs. Tautannya memakai
+ * /releases/latest/download/ supaya selalu menunjuk rilis terbaru, jadi tidak
+ * ada versi yang perlu diperbarui saat rilis baru terbit. Nama berkasnya
+ * dibaca dari tautan itu sendiri, bukan diketik ulang di sini.
+ *
+ * Isi tiap kolom diambil dari tabel versi di README repo: mesin pemutar yang
+ * ikut dikemas dan cakupan formatnya. Ukuran berkas mengikuti aset rilis
+ * terbaru, jadi ditulis kira-kira dengan tanda ±. */
+export interface UnduhVersi {
+  /** Nama versi, mengikuti tabel versi di README repo. */
+  nama: string
+  /** Alamat berkas APK-nya. */
+  url: string
+  /** Mesin pemutar yang dikemas di versi ini. */
+  mesin: string
+  /** Ukuran berkas pada rilis terbaru, kira-kira. */
+  ukuran: string
+  /** Cakupan format yang bisa diputar. */
+  format: Teks
+  /* Versi utama yang dipakai kalau pembaca tidak punya alasan memilih yang
+   * lain. Ditandai di tampilan supaya pilihan pertama tidak perlu ditebak. */
+  utama?: boolean
+}
+
+/* Kumpulan unduhan satu proyek. Tiap versi menjadi satu kartu berkolom, jadi
+ * pembaca bisa membandingkan mesin dan format sebelum mengunduh. */
+export interface Unduhan {
+  versi: UnduhVersi[]
+  /** Satu kalimat tentang memasang versi lain, ditulis di bawah kartu. */
+  catatan: Teks
+}
+
+/* Kelompok fitur yang ditulis di halaman rinci. Butirnya diambil dari README
+ * repo, bukan dikarang, dan sengaja pendek supaya terbaca di layar sempit. */
+export interface Fitur {
+  /** Judul kelompok, mis. "Berkas dan folder". */
+  judul: Teks
+  /** Butir fitur di dalam kelompok itu. */
+  butir: Teks[]
+}
+
 export interface Proyek {
   nama: string
   /** Potongan URL halaman penjelasan: /software/<slug>/ atau /extensions/<slug>/. */
@@ -59,6 +100,16 @@ export interface Proyek {
   halaman: string
   /** Repo GitHub publiknya, null kalau kode sumbernya belum dibuka. */
   repo: string | null
+  /* Berkas APK untuk diunduh langsung, kalau proyeknya sudah punya rilis
+   * berisi APK. Halaman rinci menampilkan tautan unduh lebih dulu, lalu repo
+   * sebagai jalan kedua; tanpa isian ini yang tampil hanya tombol repo. */
+  unduh?: Unduhan
+  /* Penjelasan panjang aplikasi untuk kartu "Tentang aplikasi". Ringkasan
+   * pendek di kepala tidak cukup menampung isi README, jadi teks panjangnya
+   * ditaruh di sini dan hanya ditulis untuk proyek yang sudah punya bahan. */
+  tentang?: Teks
+  /** Kelompok fitur, ditulis di kartu "Fitur" setelah Tentang. */
+  fitur?: Fitur[]
   /** Cara memasang repo ekstensi, kalau proyek ini repo ekstensi. */
   pasang?: Pasang
   /** Proyek hulu yang jadi dasar, null kalau dikerjakan sendiri. */
@@ -169,6 +220,90 @@ export const daftarProyek: Proyek[] = [
     },
     halaman: '/software/rout/',
     repo: null,
+    tentang: {
+      id: 'Aplikasi Android untuk melacak jadwal tayang dan menonton episode Running Man. Pemutar episode, arsip, klip, dan pengingat berdiri di satu aplikasi tanpa bergantung pada peramban.',
+      en: 'An Android app for tracking the broadcast schedule and watching Running Man episodes. The episode player, archive, clips, and reminders all live in one app without relying on a browser.'
+    },
+    fitur: [
+      {
+        judul: { id: 'Jadwal dan pengingat', en: 'Schedule and reminders' },
+        butir: [
+          {
+            id: 'Jadwal SBS dihitung ke waktu Korea, lalu alarm mengingatkan saat episodenya tayang.',
+            en: 'The SBS schedule is converted to Korean time, and an alarm reminds you when the episode airs.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Arsip episode', en: 'Episode archive' },
+        butir: [
+          {
+            id: 'Daftar episode lengkap di abyss, dengan pencarian dan penanda episode terakhir yang ditonton.',
+            en: 'The full episode list in abyss, with search and a marker for the last episode watched.'
+          },
+          {
+            id: 'Episode diputar di dalam aplikasi, bukan di dalam peramban.',
+            en: 'Episodes play inside the app, not inside a browser.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Episode Viu', en: 'Viu episodes' },
+        butir: [
+          {
+            id: 'Daftar episode Viu, termasuk episode berbayar yang dibuka dengan akun Viu.',
+            en: 'The Viu episode list, including paid episodes unlocked with a Viu account.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Klip dan info acara', en: 'Clips and show info' },
+        butir: [
+          {
+            id: 'Klip terbaru, terlama, dan terpopuler, dengan pemutar klip berbagi milik SBS.',
+            en: 'The newest, oldest, and most popular clips, with a player for SBS share clips.'
+          },
+          {
+            id: 'Ringkasan resmi acara, anggota, dan riwayat karier.',
+            en: 'The official show summary, its cast, and their career history.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Pemutar', en: 'Player' },
+        butir: [
+          {
+            id: 'Satu mesin Media3 ExoPlayer melayani dua sumber: abyss berbentuk MP4 hasil bongkar halaman pemutarnya, dan Viu berbentuk HLS dari jawaban /playback/distribute.',
+            en: 'One Media3 ExoPlayer engine serves both sources: abyss as MP4 taken apart from its playback page, and Viu as HLS from the /playback/distribute response.'
+          },
+          {
+            id: 'Kendali putar, mutu, kecepatan, orientasi, dan subtitle seragam di kedua sumber.',
+            en: 'Playback controls, quality, speed, orientation, and subtitles are the same on both sources.'
+          },
+          {
+            id: 'Subtitle digambar sendiri di Compose supaya ketebalan tepinya bisa diatur; untuk Viu, bahasa Indonesia dipilih lebih dulu.',
+            en: 'Subtitles are drawn by the app in Compose so their edge thickness can be set; for Viu, Indonesian is picked first.'
+          },
+          {
+            id: 'Episode Viu berbayar dibuka dengan token akun yang dipinjam sebentar dari cookie sesi WebView. Bila alirannya tidak bisa dibaca, pemutar mundur ke halaman Viu.',
+            en: 'Paid Viu episodes open with an account token borrowed briefly from the WebView session cookie. If the stream cannot be read, the player falls back to the Viu page.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Riwayat dan tempat terakhir', en: 'History and last position' },
+        butir: [
+          {
+            id: 'Riwayat aktivitas aplikasi lewat lonceng di header.',
+            en: 'App activity history through the bell in the header.'
+          },
+          {
+            id: 'Membuka aplikasi lagi mengembalikan ke halaman dan posisi gulir terakhir, bila diinginkan.',
+            en: 'Opening the app again returns to the last page and scroll position, if you want it to.'
+          }
+        ]
+      }
+    ],
     dasar: null,
     ikon: '/ikon/rout.png',
     bagian: 'aplikasi'
@@ -184,6 +319,10 @@ export const daftarProyek: Proyek[] = [
     },
     halaman: '/software/rout-gram/',
     repo: 'https://github.com/IfanID/rout-gram',
+    tentang: {
+      id: 'Klien Telegram pihak ketiga untuk Android, turunan dari Nekogram. Aplikasinya memakai API dan protokol MTProto resmi Telegram, dan repo ini memuat kode aplikasi beserta panduan kompilasi serta pengaturan lokalisasinya. Paket rilisnya com.rout.gram dan paket debug-nya com.rout.gram.dev, jadi Rout Gram bisa dipasang berdampingan dengan Telegram biasa.',
+      en: "A third-party Telegram client for Android, forked from Nekogram. The app uses Telegram's official API and MTProto protocol, and this repo holds the app code together with its build guide and localisation setup. The release package is com.rout.gram and the debug package is com.rout.gram.dev, so Rout Gram can be installed next to regular Telegram."
+    },
     dasar: { id: 'Nekogram', en: 'Nekogram' },
     ikon: '/ikon/rout-gram.png',
     bagian: 'aplikasi'
@@ -199,6 +338,103 @@ export const daftarProyek: Proyek[] = [
     },
     halaman: '/software/rout-harbor/',
     repo: 'https://github.com/IfanID/rout-harbor',
+    tentang: {
+      id: 'Pengelola unduhan untuk Android, turunan dari Mister Download Manager yang ditulis dengan Rust. Mesin unduhnya sama dengan versi komputer, dengan antarmuka yang disusun untuk jari dan unduhan yang berjalan di latar belakang.',
+      en: 'A download manager for Android, forked from Mister Download Manager, which is written in Rust. It uses the same download engine as the desktop version, with an interface laid out for a finger and downloads that run in the background.'
+    },
+    fitur: [
+      {
+        judul: { id: 'Unduhan', en: 'Downloads' },
+        butir: [
+          {
+            id: 'Mempercepat unduhan dengan mengambil beberapa bagian berkas sekaligus sampai byte terakhir.',
+            en: 'Speeds downloads up by fetching several parts of the file at once, until the last byte.'
+          },
+          {
+            id: 'Lanjut setelah crash, restart, atau koneksi putus, dan mencoba lagi sendiri saat jaringan atau server bermasalah.',
+            en: 'Resumes after a crash, a restart, or a dropped connection, and tries again by itself when the network or a busy server makes it fail.'
+          },
+          {
+            id: 'Folder tujuan bisa berada di kartu SD atau USB drive, dan izinnya dipertahankan setelah aplikasi dimulai ulang.',
+            en: 'The destination can be a folder on an SD card or a USB drive, and the permission is kept after the app restarts.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Video dan torrent', en: 'Videos and torrents' },
+        butir: [
+          {
+            id: 'Pilih mutu dan bahasa suara sebelum mengunduh, atau simpan subtitlenya saja dengan satu klik.',
+            en: "Pick the quality and sound language before downloading, or save just the subtitles in one click."
+          },
+          {
+            id: 'Magnet link dan berkas .torrent, dengan isi torrent ditampilkan per folder.',
+            en: 'Magnet links and .torrent files, with the torrent contents shown by folder.'
+          },
+          {
+            id: 'Di folder kartu SD atau USB, unduhan video, torrent, serta pindah dan ganti nama berkas belum didukung.',
+            en: 'In a folder on an SD card or USB drive, video downloads, torrents, and moving or renaming a file are not supported yet.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Peramban bawaan', en: 'Built-in browser' },
+        butir: [
+          {
+            id: 'Tab dan tab privat, dengan penyaring iklan dan pelacak yang menyala sejak awal dan bisa dimatikan per situs.',
+            en: 'Tabs and private tabs, with an ad and tracker blocker that is on from the start and can be turned off per site.'
+          },
+          {
+            id: 'Unduhan dan video yang ditemukan di peramban langsung masuk ke daftar unduhan.',
+            en: 'Downloads and videos found in the browser go straight to the download list.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Antrean dan jadwal', en: 'Queues and schedule' },
+        butir: [
+          {
+            id: 'Antrean terjadwal tetap berjalan walau aplikasinya ditutup.',
+            en: 'A scheduled queue starts even while the app is closed.'
+          },
+          {
+            id: 'Unduhan berjalan di latar belakang, dengan notifikasi kemajuan dan tombol berhenti semua.',
+            en: 'Downloads go on in the background, with a progress notification and a stop-all button.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Kirim ke', en: 'Send to' },
+        butir: [
+          {
+            id: 'Mengirim unduhan ke komputer yang sudah dipasangkan, atau menerima kiriman darinya.',
+            en: 'Sends a download to a paired computer, or takes one from it.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Tampilan dan bahasa', en: 'Look and language' },
+        butir: [
+          {
+            id: 'Tampilan terang atau gelap mengikuti setelan ponsel, dan seluruh layar terbaca TalkBack.',
+            en: "The light or dark look follows the phone's setting, and TalkBack reads every screen."
+          },
+          {
+            id: 'Antarmuka tersedia dalam 87 bahasa.',
+            en: 'The interface comes in 87 languages.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Persyaratan', en: 'Requirements' },
+        butir: [
+          {
+            id: 'Android 8.0 atau lebih baru.',
+            en: 'Android 8.0 or newer.'
+          }
+        ]
+      }
+    ],
     dasar: { id: 'Mister Download Manager', en: 'Mister Download Manager' },
     ikon: '/ikon/rout-harbor.png',
     bagian: 'aplikasi'
@@ -214,6 +450,169 @@ export const daftarProyek: Proyek[] = [
     },
     halaman: '/software/rout-navi/',
     repo: 'https://github.com/IfanID/rout-navi',
+    unduh: {
+      versi: [
+        {
+          nama: 'VLC',
+          url: 'https://github.com/IfanID/rout-navi/releases/latest/download/RoutNavi-vlc-release.apk',
+          mesin: 'Media3 ExoPlayer + libVLC',
+          ukuran: '± 77 MB',
+          format: {
+            id: 'MP4, MKV, WebM, MP3, FLAC, ditambah RMVB, WMV, AVI, FLV, AC3, DTS',
+            en: 'MP4, MKV, WebM, MP3, FLAC, plus RMVB, WMV, AVI, FLV, AC3, DTS'
+          }
+        },
+        {
+          nama: 'Media3',
+          url: 'https://github.com/IfanID/rout-navi/releases/latest/download/RoutNavi-release.apk',
+          mesin: 'Media3 ExoPlayer',
+          ukuran: '± 24 MB',
+          format: {
+            id: 'MP4, MKV, WebM, MP3, FLAC',
+            en: 'MP4, MKV, WebM, MP3, FLAC'
+          },
+          utama: true
+        }
+      ],
+      catatan: {
+        id: 'Hanya satu versi bisa terpasang — memasang versi lain menggantikannya, dan data aplikasi tetap.',
+        en: 'Only one version can be installed — installing the other replaces it and keeps app data.'
+      }
+    },
+    tentang: {
+      id: 'Penjelajah berkas Android dengan antarmuka Jetpack Compose, turunan dari Prism File Explorer. Selain mengelola berkas dan folder, Rout Navi membuka sendiri berkas video, audio, gambar, PDF, arsip, dan teks, dengan pemutar video dua mesin serta akses area sistem lewat layanan root.',
+      en: 'An Android file explorer with a Jetpack Compose interface, forked from Prism File Explorer. Besides managing files and folders, Rout Navi opens video, audio, images, PDF, archives, and text files itself, with a two-engine video player and access to system areas through a root service.'
+    },
+    fitur: [
+      {
+        judul: { id: 'Berkas dan folder', en: 'Files and folders' },
+        butir: [
+          {
+            id: 'Buat, salin, pindah, ganti nama, dan hapus berkas maupun folder.',
+            en: 'Create, copy, move, rename, and delete files and folders.'
+          },
+          {
+            id: 'Multi-tab, breadcrumb, pencarian, serta urutan menurut nama, ukuran, tanggal, atau tipe.',
+            en: 'Multiple tabs, breadcrumb, search, and sorting by name, size, date, or type.'
+          },
+          {
+            id: 'Tampilan grid atau daftar, lengkap dengan properti berkas.',
+            en: 'Grid or list view, with full file properties.'
+          },
+          {
+            id: 'Pilihan lintas folder dan lintas tab, jadi berkas dari beberapa lokasi bisa diproses sekaligus.',
+            en: 'Selection across folders and tabs, so files from several locations can be handled at once.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Pemutar video', en: 'Video player' },
+        butir: [
+          {
+            id: 'Dua mesin dari satu kode sumber: Media3 ExoPlayer, atau Media3 dengan libVLC sebagai cadangan.',
+            en: 'Two engines from one code base: Media3 ExoPlayer, or Media3 with libVLC as a fallback.'
+          },
+          {
+            id: 'HUD bergaya VLC: baris seek dengan pratinjau waktu, panel track audio dan subtitle, serta pemilih kecepatan.',
+            en: 'A VLC-style HUD: seek bar with time preview, audio and subtitle track panels, and a speed picker.'
+          },
+          {
+            id: 'Gestur geser untuk volume dan kecerahan, geser ke samping untuk seek, ketuk dua kali di tepi, cubit untuk zoom, dan tahan layar untuk 2x.',
+            en: 'Swipe for volume and brightness, horizontal swipe to seek, double tap at the edges, pinch to zoom, and hold for 2x.'
+          },
+          {
+            id: 'Mode skala best fit, fit screen, fill, dan original size.',
+            en: 'Best fit, fit screen, fill, and original size scaling modes.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Subtitle', en: 'Subtitles' },
+        butir: [
+          {
+            id: 'Editor subtitle dengan penyorotan sintaks untuk srt, vtt, ass, ssa, sub, sbv, smi, ttml, lrc, dan mpl2.',
+            en: 'Subtitle editor with syntax highlighting for srt, vtt, ass, ssa, sub, sbv, smi, ttml, lrc, and mpl2.'
+          },
+          {
+            id: 'Subtitle di sebelah berkas video dimuat otomatis, dan subtitle eksternal bisa dipilih dari penyimpanan.',
+            en: 'Subtitles next to the video file load automatically, and external subtitles can be picked from storage.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Arsip', en: 'Archives' },
+        butir: [
+          {
+            id: 'Ekstrak ke folder saat ini, ke folder khusus arsip, atau ke tujuan pilihan.',
+            en: 'Extract into the current folder, into a dedicated archive folder, or to a chosen destination.'
+          },
+          {
+            id: 'Buka isi ZIP, 7Z, TAR, dan RAR tanpa ekstrak; formatnya dideteksi dari isi berkas, bukan dari ekstensinya.',
+            en: 'Browse ZIP, 7Z, TAR, and RAR contents without extracting; formats are detected from file contents, not extensions.'
+          },
+          {
+            id: 'Kompres ke ZIP, 7Z, atau TAR, dengan dialog sandi untuk arsip terenkripsi.',
+            en: 'Compress to ZIP, 7Z, or TAR, with a password dialog for encrypted archives.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Akses root', en: 'Root access' },
+        butir: [
+          {
+            id: 'Layanan root berbasis libsu sehingga isi /data/data terbaca lengkap.',
+            en: 'A libsu-based root service so the contents of /data/data can be read in full.'
+          },
+          {
+            id: 'Daftar isi root dinamis, metadata symlink dibaca lewat lstat, dan ada fallback ke shell root.',
+            en: 'Dynamic root listings, symlink metadata read through lstat, and a fallback to the root shell.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Penampil lain', en: 'Other viewers' },
+        butir: [
+          {
+            id: 'Gambar (JPEG, PNG, GIF, WebP), audio (MP3, WAV, FLAC, OGG), dan dokumen PDF.',
+            en: 'Images (JPEG, PNG, GIF, WebP), audio (MP3, WAV, FLAC, OGG), and PDF documents.'
+          },
+          {
+            id: 'Editor teks dengan penyorotan sintaks untuk kode, konfigurasi, skrip shell, dan kunci SSH.',
+            en: 'Text editor with syntax highlighting for code, configuration, shell scripts, and SSH keys.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Tampilan dan bahasa', en: 'Look and language' },
+        butir: [
+          {
+            id: 'Antarmuka Jetpack Compose dengan Material Design 3, tema terang dan gelap otomatis.',
+            en: 'A Jetpack Compose interface with Material Design 3, and automatic light and dark themes.'
+          },
+          {
+            id: 'Bahasa antarmuka: Inggris, Indonesia, Korea, dan Mandarin.',
+            en: 'Interface languages: English, Indonesian, Korean, and Mandarin.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Persyaratan', en: 'Requirements' },
+        butir: [
+          {
+            id: 'Android 12 (API 31) atau lebih baru, arsitektur arm64-v8a.',
+            en: 'Android 12 (API 31) or newer, arm64-v8a.'
+          },
+          {
+            id: 'Izin akses penyimpanan untuk mengelola seluruh berkas, dan bisa dicabut kapan saja.',
+            en: 'Storage access permission to manage all files, revocable at any time.'
+          },
+          {
+            id: 'Root hanya diperlukan untuk menjelajah area sistem.',
+            en: 'Root is only needed to browse system areas.'
+          }
+        ]
+      }
+    ],
     dasar: { id: 'Prism File Explorer', en: 'Prism File Explorer' },
     ikon: '/ikon/rout-navi.png',
     bagian: 'aplikasi'

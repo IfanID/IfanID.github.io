@@ -75,6 +75,13 @@ useSeoMeta({
     </section>
 
     <section class="v5-about">
+      <h2>{{ t('detail.tentangJudul') }}</h2>
+      <div class="theme-prose">
+        <p>{{ teks(nookHalaman.tentang) }}</p>
+      </div>
+    </section>
+
+    <section class="v5-about">
       <h2>{{ teks(nookHalaman.fiturJudul) }}</h2>
       <div class="theme-prose">
         <h3 class="text-[var(--text-primary)] font-semibold">

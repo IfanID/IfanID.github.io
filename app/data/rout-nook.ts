@@ -36,6 +36,10 @@ export const nookHalaman = {
     id: 'Pembaca manga, webtoon, dan komik untuk Android, turunan dari Mihon (lisensi Apache 2.0), dengan sebagian fitur diadaptasi dari Komikku dan TachiyomiSY.',
     en: 'A manga, webtoon, and comic reader for Android, forked from Mihon (Apache 2.0 licence), with some features adapted from Komikku and TachiyomiSY.'
   },
+  tentang: {
+    id: 'Rout Nook membaca manga, webtoon, dan komik dari source yang dipasang sendiri, dengan Feed yang memantau banyak source sekaligus dan pencarian tersimpan yang menyimpan query beserta filternya. Pustakanya bisa dicadangkan ke Google Drive milik pengguna sendiri, dan aplikasinya butuh Android 12 atau lebih baru.',
+    en: 'Rout Nook reads manga, webtoon, and comics from sources you install yourself, with a Feed that follows many sources at once and saved searches that keep their query and filters. Its library can be backed up to your own Google Drive, and the app needs Android 12 or newer.'
+  },
   belumRilis: {
     id: 'Aplikasi ini belum dirilis, jadi belum ada unduhan publik.',
     en: 'The app is not released yet, so there is no public download.'
