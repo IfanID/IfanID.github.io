@@ -53,8 +53,7 @@
   "kartu": {
     "dasar": "Forked from",
     "sumber": "Source code",
-    "modul": "modules",
-    "pasang": "How to install"
+    "modul": "modules"
   },
   "kaki": {
     "tim": "The Rout projects",
@@ -138,7 +137,6 @@
     "kosongJujur": "Content is coming. This page is deliberately not filled with invented examples."
   },
   "saring": {
-    "jenis": "Type",
     "bahasa": "Language",
     "aplikasi": "Receiving app",
     "urut": "Sort",
@@ -147,7 +145,6 @@
   "urut": {
     "namaNaik": "Name (A-Z)",
     "namaTurun": "Name (Z-A)",
-    "jenis": "Type",
     "bahasa": "Language",
     "modul": "Module count"
   },
@@ -155,19 +152,11 @@
     "kembali": "Back to {bagian}",
     "sumber": "Source code",
     "dasar": "Forked from",
-    "tentang": "About",
-    "situs": "Project site",
-    "bahasa": "Language",
-    "ringkas": "Overview",
-    "modul": "Modules inside",
-    "pasang": "How to install",
-    "tautan": "Links",
-    "salin": "Copy the address",
+    "repoEkstensi": "Extension repo",
     "tersalin": "Address copied.",
     "gagalSalin": "Clipboard is not available, copy this address yourself:",
     "pasangOtomatis": "Auto install",
     "salinManual": "Copy the address",
-    "izin": "Google permission",
     "lainnya": "Other work"
   },
   "repo": {
@@ -217,6 +206,7 @@
     "judul": "Guide suggestion",
     "deskripsi": "What to send in a guide suggestion for the Rout projects, and how to send it.",
     "pengantar": "The guides on this site are written from steps that are really used. Reader suggestions close the parts that are not documented yet.",
+    "belumJudul": "No form yet",
     "belum": "There is no submission form yet. This site is static and has no receiver on a server, so there is no input box that can send data on its own.",
     "kirimJudul": "How to send it for now",
     "kirim": "Send the suggestion by email to routbase.app{'@'}gmail.com, or open it as a suggestion on the issues page of the repo concerned."

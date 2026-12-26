@@ -78,21 +78,13 @@ useSeoMeta({
 
 <template>
   <div class="max-w-6xl mx-auto">
-    <div class="mb-8">
-      <div class="flex items-center gap-3 mb-6">
-        <Search class="w-8 h-8 text-[var(--brand)]" aria-hidden="true" />
-        <h1
-          class="text-[var(--text-primary)] font-['Poppins',sans-serif]"
-          style="font-size: clamp(28px, 5vw, 40px); line-height: 1.2; font-weight: 700"
-        >
-          {{ t('pencarian.judul') }}
-        </h1>
-      </div>
+    <JudulHalaman :judul="t('pencarian.judul')" :Ikon="Search" :deskripsi="t('pencarian.pengantar')" />
 
-      <div class="flex items-center gap-3 mb-6">
-        <div class="relative flex-1 min-w-0">
+    <div class="mb-8 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative min-w-0 flex-1">
           <Search
-            class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-secondary)] pointer-events-none"
+            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]"
             aria-hidden="true"
           />
           <input
@@ -101,13 +93,13 @@ useSeoMeta({
             :placeholder="t('pencarian.ketik')"
             :aria-label="t('pencarian.ketik')"
             enterkeyhint="search"
-            class="w-full pl-9 pr-4 py-2.5 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-xl text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--brand)] transition-colors font-['Inter',sans-serif] text-base sm:text-sm"
+            class="min-h-11 w-full rounded-xl border border-[var(--divider)] bg-[var(--bg-surface)] pl-9 pr-4 font-['Inter',sans-serif] text-base text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] transition-colors focus:border-[var(--brand)] sm:text-sm"
           />
         </div>
         <TombolTampilan :tampilan="tampilan" @ubah="tampilan = $event" />
       </div>
 
-      <div v-if="kata" class="flex items-center gap-3 flex-wrap">
+      <div v-if="kata" class="flex flex-wrap items-center gap-2">
         <span class="text-sm text-[var(--text-secondary)]">{{ t('pencarian.saring') }}</span>
         <ChipSaring
           v-for="nilai in JENIS"
@@ -119,29 +111,28 @@ useSeoMeta({
       </div>
     </div>
 
-    <div v-if="!kata" class="max-w-4xl mx-auto py-4">
+    <div v-if="!kata" class="mx-auto max-w-4xl py-2">
       <div class="mb-8">
-        <h2 class="text-sm font-semibold text-[var(--text-secondary)] mb-4 uppercase tracking-wider">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
           {{ t('pencarian.jelajah') }}
         </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <NuxtLinkLocale
             v-for="item in bagian"
             :key="item.halaman"
             :to="item.halaman"
-            class="flex items-start gap-4 p-5 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-2xl hover:shadow-md hover:border-[var(--brand)] hover:scale-[1.02] transition-all text-left focus:outline-none"
-            style="box-shadow: 0 4px 12px 0 rgba(0,0,0,0.03)"
+            class="flex items-start gap-4 rounded-2xl border border-[var(--divider)] bg-[var(--bg-surface)] p-5 text-left shadow-sm transition-[box-shadow,border-color] hover:border-[var(--brand)] hover:shadow-md"
           >
             <div>
-              <h3 class="font-semibold text-[var(--text-primary)] mb-1">{{ item.nama }}</h3>
-              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{{ item.keterangan }}</p>
+              <h3 class="mb-1 font-semibold text-[var(--text-primary)]">{{ item.nama }}</h3>
+              <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{{ item.keterangan }}</p>
             </div>
           </NuxtLinkLocale>
         </div>
       </div>
 
-      <div class="bg-[var(--bg-elev-1)] border border-[var(--divider)] rounded-2xl p-6">
-        <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-3">
+      <div class="rounded-2xl border border-[var(--divider)] bg-[var(--bg-elev-1)] p-6">
+        <h3 class="mb-3 text-sm font-semibold text-[var(--text-primary)]">
           {{ t('pencarian.istilah') }}
         </h3>
         <div class="flex flex-wrap gap-2">
@@ -149,7 +140,7 @@ useSeoMeta({
             v-for="istilah in saran"
             :key="istilah"
             type="button"
-            class="px-3.5 py-1.5 bg-[var(--bg-surface)] hover:bg-[var(--chip-bg)] border border-[var(--divider)] hover:border-[var(--brand)] text-[var(--text-primary)] rounded-full text-xs font-medium transition-all hover:scale-105 active:scale-95 focus:outline-none"
+            class="min-h-10 rounded-full border border-[var(--divider)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--chip-bg)]"
             @click="kata = istilah"
           >
             #{{ istilah }}
@@ -158,48 +149,45 @@ useSeoMeta({
       </div>
     </div>
 
-    <div v-else-if="hasil.length === 0" class="text-center py-16">
-      <Search class="w-16 h-16 text-[var(--text-secondary)] opacity-50 mx-auto mb-4" aria-hidden="true" />
-      <h2 class="text-xl font-semibold text-[var(--text-primary)] mb-2">
-        {{ t('pencarian.kosong') }}
-      </h2>
-      <p class="text-[var(--text-secondary)]">
-        {{ t('pencarian.kosongPesan') }}
-      </p>
-    </div>
+    <KeadaanKosong
+      v-else-if="hasil.length === 0"
+      :Ikon="Search"
+      :judul="t('pencarian.kosong')"
+      :pesan="t('pencarian.kosongPesan')"
+    />
 
     <div
       v-else
-      :class="tampilan === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6' : 'space-y-4'"
+      :class="tampilan === 'grid' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3' : 'flex flex-col gap-3'"
     >
       <NuxtLinkLocale
         v-for="item in hasil"
         :key="`${item.jenis}-${item.id}`"
         :to="item.halaman"
-        class="flex items-start gap-4 p-4 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-xl hover:shadow-lg hover:border-[var(--brand)] transition-all w-full text-left group"
+        class="group flex w-full items-start gap-4 rounded-xl border border-[var(--divider)] bg-[var(--bg-surface)] p-4 text-left transition-[box-shadow,border-color] hover:border-[var(--brand)] hover:shadow-lg"
       >
         <div
-          class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden"
+          class="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg"
           :class="metaJenis[item.jenis].kelas"
         >
           <img
             v-if="item.ikon"
             :src="item.ikon"
             alt=""
-            class="w-full h-full object-contain"
+            class="h-full w-full object-contain"
             loading="lazy"
             decoding="async"
           />
           <component :is="metaJenis[item.jenis].Ikon" v-else class="w-6 h-6" aria-hidden="true" />
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-xs text-[var(--text-secondary)] mb-1 uppercase tracking-wide">
+        <div class="min-w-0 flex-1">
+          <div class="mb-1 text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             {{ t(`cari.jenis.${item.jenis}`) }}
           </div>
-          <h3 class="font-semibold text-[var(--text-primary)] mb-1 truncate">
+          <h3 class="mb-1 truncate font-semibold text-[var(--text-primary)]">
             {{ teks(item.nama) }}
           </h3>
-          <p class="text-sm text-[var(--text-secondary)] line-clamp-2">
+          <p class="line-clamp-2 text-sm text-[var(--text-secondary)]">
             {{ teks(item.keterangan) }}
           </p>
         </div>

@@ -17,7 +17,9 @@ useTemaAwal()
   <div class="min-h-dvh bg-[var(--bg-page)] font-['Inter',sans-serif] flex flex-col">
     <Kepala />
 
-    <main class="flex-1 px-4 sm:px-8 lg:px-[120px] pt-[calc(4rem+env(safe-area-inset-top))] md:pt-24 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-12">
+    <!-- Ruang bawah tidak perlu sebesar bilah NAV: kaki halaman sudah
+         menyisakan tempat untuknya, jadi badan cukup memberi jarak biasa. -->
+    <main class="flex-1 px-4 sm:px-8 lg:px-[120px] pt-[calc(4rem+env(safe-area-inset-top))] md:pt-24 pb-8 md:pb-12">
       <NuxtPage />
     </main>
 

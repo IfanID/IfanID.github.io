@@ -31,7 +31,7 @@ const status = computed(() => props.error?.statusCode ?? 404)
           />
           <div class="absolute inset-0 bg-gradient-to-br from-[#B3D9FF] via-[#B3D9FF] to-[#E8D4FF] rounded-full blur-2xl opacity-60 scale-110"></div>
         </div>
-        <h1 class="text-[var(--text-primary)] font-['Poppins',sans-serif] mb-4 font-bold" style="font-size: clamp(32px, 5vw, 48px); line-height: 1.2">
+        <h1 class="text-[var(--text-primary)] font-['Poppins',sans-serif] mb-4 font-bold" style="font-size: clamp(30px, 5vw, 40px); line-height: 1.15">
           {{ status }} - {{ t('galat.judul') }}
         </h1>
         <p class="text-[var(--text-secondary)] font-['Inter',sans-serif] mb-8 max-w-md" style="font-size: 16px">
@@ -39,7 +39,7 @@ const status = computed(() => props.error?.statusCode ?? 404)
         </p>
         <NuxtLink
           :to="jalur('/')"
-          class="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl bg-[var(--brand)] text-white font-semibold hover:brightness-95 transition-all"
+          class="tombol-utama"
         >
           {{ t('galat.beranda') }}
         </NuxtLink>

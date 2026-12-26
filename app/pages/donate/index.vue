@@ -22,20 +22,10 @@ useSeoMeta({
 
 <template>
   <div class="max-w-4xl mx-auto">
-    <div class="mb-6 sm:mb-8">
-      <h1
-        class="text-[var(--text-primary)] font-['Poppins',sans-serif]"
-        style="font-size: clamp(28px, 5vw, 40px); line-height: 1.2; font-weight: 700"
-      >
-        {{ t('dukung.judul') }}
-      </h1>
-      <p class="text-[var(--text-secondary)] font-['Inter',sans-serif]" style="font-size: 16px">
-        {{ t('dukung.buka') }}
-      </p>
-    </div>
+    <JudulHalaman :judul="t('dukung.judul')" :deskripsi="t('dukung.buka')" />
 
-    <div class="mb-8 py-12 px-6 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-3xl shadow-sm text-center">
-      <div class="w-20 h-20 bg-[var(--bg-elev-1)] rounded-full flex items-center justify-center mx-auto mb-6">
+    <div class="mb-8 rounded-2xl border border-[var(--divider)] bg-[var(--bg-surface)] px-6 py-10 text-center shadow-sm">
+      <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--bg-elev-1)]">
         <Heart class="w-10 h-10 text-[var(--brand)]" aria-hidden="true" />
       </div>
       <h2
@@ -51,7 +41,7 @@ useSeoMeta({
         :href="trakteer"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl bg-[var(--brand)] text-white font-semibold font-['Inter',sans-serif] hover:brightness-95 transition-all"
+        class="tombol-utama"
       >
         <ExternalLink :size="18" aria-hidden="true" />
         {{ t('dukung.trakteerTombol') }}
@@ -60,7 +50,7 @@ useSeoMeta({
 
     <h2
       class="text-[var(--text-primary)] font-['Poppins',sans-serif] mb-4"
-      style="font-size: 24px; font-weight: 600"
+      style="font-size: 20px; font-weight: 600"
     >
       {{ t('dukung.caraJudul') }}
     </h2>

@@ -1,80 +1,45 @@
-.listing-tags {
+/* Gaya kartu daftar karya. Satu anatomi dipakai grid maupun baris, aplikasi
+ * maupun ekstensi: kepala (logo, nama, baris meta), keterangan, lalu kaki
+ * yang seragam. dulu tiap tampilan punya aturannya sendiri sehingga tinggi
+ * kartu dan letak footer tidak sama. */
+
+/* Kaki kartu: kiri keterangan singkat (asal proyek atau jumlah modul), kanan
+ * tautan sumber. Ruangnya tetap walau kosong supaya tinggi kartu rata. */
+.kartu-kaki {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 12px;
-  color: color-mix(in srgb, var(--brand) 28%, var(--text-primary));
-  font-size: .79rem;
-  line-height: 1.4;
-  font-weight: 550;
-}
-.listing-tags > svg { margin-right: 2px; flex: none; }
-.listing-tags > span {
-  padding: 4px 9px;
-  background: color-mix(in srgb, var(--brand) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
-  border-radius: 8px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.listing-tags > button { min-height: 36px; padding: 7px; cursor: pointer; }
-.listing-tags > button:hover { text-decoration: underline; }
-.listing-stats {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
   min-height: 36px;
-  margin-top: auto;
-  padding-top: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--divider);
 }
-.listing-stats:empty { visibility: hidden; }
-.listing-star, .listing-downloads {
+
+/* Kartu tanpa asal proyek maupun tautan sumber tidak menyisakan garis kosong. */
+.kartu-kaki:empty { display: none; }
+
+.kartu-kaki__info,
+.kartu-kaki__tautan {
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
-  gap: 4px;
+  gap: 5px;
   color: var(--text-secondary);
   font-size: .75rem;
   line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-}
-.listing-star.is-rated {
-  color: var(--text-primary);
-  font-weight: 700;
-}
-.listing-stats .listing-star { font-size: .8125rem; }
-.listing-star.is-rated svg { color: #ad5900; }
-.dark .listing-star.is-rated svg { color: #ffcb6d; }
-.listing-stats:not(.is-compact) .listing-downloads { margin-inline-start: auto; }
-.listing-stats.is-compact {
-  flex: none;
-  flex-direction: column;
-  justify-content: center;
-  margin-top: 0;
-  padding-top: 0;
-  border: 0;
 }
 
-/* Keep dense tag and platform rows together on two-column phone grids. */
-.app-grid-card { container: app-card / inline-size; }
-.app-grid-card h3 { overflow-wrap: anywhere; }
-@media (max-width: 23rem) {
-  .app-grid-card.list-item-cv { padding-inline: 8px; }
+.kartu-kaki__info {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-@media (max-width: 40rem) {
-  .app-card-badges { min-height: 24px; }
-}
-@container app-card (max-width: 11rem) {
-  .app-card-badges, .app-card-platforms { gap: 4px; }
-  .app-card-badges[data-dense] { gap: 2px; }
-  .app-card-badges[data-dense] > span { padding-inline: 3px; }
-  .app-card-badges[data-dense] .app-card-platforms > span { padding: 2px; }
-}
-@container app-card (max-width: 8.5rem) {
-  .app-card-badges, .app-card-platforms { gap: 2px; }
-  .app-card-badges > span { padding-inline: 5px; }
-  .app-card-badges[data-dense] > span { padding-inline: 2px; font-size: .6875rem; }
-}
+
+.kartu-kaki__info svg { flex: none; }
+.kartu-kaki__tautan { flex: none; margin-inline-start: auto; }
+.kartu-kaki__tautan:hover { color: var(--brand); text-decoration: underline; }
+
+/* Status repo di baris meta memakai token warna, bukan gaya tetap, supaya
+ * pas di tema terang maupun gelap. */
+.repo-publik { color: var(--repo-publik); }
+.repo-privat { color: var(--repo-privat); }

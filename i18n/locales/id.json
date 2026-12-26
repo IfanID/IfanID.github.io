@@ -53,8 +53,7 @@
   "kartu": {
     "dasar": "Turunan dari",
     "sumber": "Kode sumber",
-    "modul": "modul",
-    "pasang": "Cara memasang"
+    "modul": "modul"
   },
   "kaki": {
     "tim": "Proyek Rout",
@@ -138,7 +137,6 @@
     "kosongJujur": "Isinya menyusul. Halaman ini sengaja tidak diisi contoh karangan."
   },
   "saring": {
-    "jenis": "Jenis",
     "bahasa": "Bahasa",
     "aplikasi": "Aplikasi penerima",
     "urut": "Urut",
@@ -147,7 +145,6 @@
   "urut": {
     "namaNaik": "Nama (A-Z)",
     "namaTurun": "Nama (Z-A)",
-    "jenis": "Jenis",
     "bahasa": "Bahasa",
     "modul": "Jumlah modul"
   },
@@ -155,19 +152,11 @@
     "kembali": "Kembali ke {bagian}",
     "sumber": "Kode sumber",
     "dasar": "Turunan dari",
-    "tentang": "Tentang",
-    "situs": "Situs proyek",
-    "bahasa": "Bahasa",
-    "ringkas": "Ringkas",
-    "modul": "Modul di dalamnya",
-    "pasang": "Cara memasang",
-    "tautan": "Tautan",
-    "salin": "Salin alamat",
+    "repoEkstensi": "Repo ekstensi",
     "tersalin": "Alamat disalin.",
     "gagalSalin": "Klipbor tidak tersedia, salin alamat ini sendiri:",
     "pasangOtomatis": "Pasang otomatis",
     "salinManual": "Salin alamat",
-    "izin": "Izin Google",
     "lainnya": "Karya lain"
   },
   "repo": {
@@ -217,6 +206,7 @@
     "judul": "Usulan panduan",
     "deskripsi": "Isi dan cara mengirim usulan panduan untuk proyek Rout.",
     "pengantar": "Panduan di situs ini ditulis dari langkah yang benar-benar dipakai. Usulan pembaca dipakai untuk menutup bagian yang belum terdokumentasi.",
+    "belumJudul": "Formulir belum tersedia",
     "belum": "Formulir pengiriman belum tersedia. Situs ini statis dan tidak punya penerima di server, jadi tidak ada kotak isian yang bisa mengirim data sendiri.",
     "kirimJudul": "Cara mengirim sekarang",
     "kirim": "Kirim usulannya lewat surel ke routbase.app{'@'}gmail.com, atau buka sebagai usulan di halaman keluhan repo yang bersangkutan."

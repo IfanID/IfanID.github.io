@@ -23,6 +23,9 @@ Berkas ini hanya menambah hal khas proyek ini.
 - Stack: Nuxt 4 + Tailwind v4 lewat `@tailwindcss/vite` (plugin di `vite.plugins`
   `nuxt.config.ts`). Kosakata kelas Miyomi (`.mi-*`, `.v5-*`, `.app-shots`)
   disalin apa adanya ke `app/assets/css/`, bukan ditulis ulang.
+- Arah tampilan (jarak, ukuran huruf, bentuk kartu, keadaan halaman) ditulis di
+  `DESIGN.md`. Baca berkas itu sebelum mengubah tampilan; yang diatur di sana
+  hanya kerapian di dalam komposisi Miyomi.
 
 ## Nama URL memakai bahasa Inggris
 
@@ -121,16 +124,25 @@ Berkas ini hanya menambah hal khas proyek ini.
   menulis sendiri bilah alat (cari, saring, urut, tombol tampilan) dan grid
   kartunya lewat `app/components/KartuAplikasi.vue` /
   `app/components/KartuEkstensi.vue`; saring dan urut dikerjakan di peramban
-  atas data yang sudah jadi. Bagian bilah itu dibagi sebagai
+  atas data yang sudah jadi. Bilah alatnya dua baris: cari + tombol tampilan,
+  lalu dua pilihan saring. Daftar aplikasi menyaring bahasa dan urutan, daftar
+  ekstensi menyaring aplikasi penerima dan urutan; saringan jenis tidak dipakai
+  karena isinya tidak menyaring apa pun. Bagian bilah itu dibagi sebagai
   `ChipSaring.vue`, `PemilihSaring.vue`, dan `TombolTampilan.vue`.
   Komponen lama `DaftarProyek.vue`, `KartuKarya.vue`, dan `KepalaHalaman.vue`
   sudah dihapus.
+- Semua kartu daftar memakai satu anatomi (logo, nama, baris meta, keterangan,
+  kaki kartu) dan kaki yang seragam di `.kartu-kaki` (`daftar.css`). Baris meta
+  memuat bahasa atau aplikasi penerima lalu status repo; jenis tidak diulang
+  karena semua karya di satu bagian berjenis sama. Judul halaman memakai
+  `app/components/JudulHalaman.vue` dan daftar kosong memakai
+  `app/components/KeadaanKosong.vue`.
 - `app/components/HalamanProyek.vue` menulis halaman penjelasan aplikasi,
   sedangkan `app/components/HalamanEkstensi.vue` menulis halaman repo ekstensi
   beserta `app/components/BlokPasang.vue` (gaya `rinci.css`, kelas `.v5-*`).
   Tombol kembali memakai `app/components/TombolKembali.vue` dan lencana kecil
-  memakai `app/components/LencanaTanda.vue`. Menambah proyek cukup di
-  `app/data/proyek.ts`.
+  memakai `app/components/LencanaTanda.vue` (hanya untuk status repo, bukan
+  jenis atau bahasa). Menambah proyek cukup di `app/data/proyek.ts`.
 - Halaman informasi tanpa daftar sendiri memakai gaya Miyomi `info.css`
   (kelas `.mi-*`): Tanya jawab dari `app/data/faq.ts`, Blog dari
   `app/data/blog.ts`, dan kebijakan privasi situs dari `app/data/privasi.ts`.

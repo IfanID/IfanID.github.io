@@ -53,7 +53,7 @@ const pasangOtomatis = () => {
     </button>
   </div>
 
-  <p class="v5-repo-meta" role="status">
+  <p v-if="status || alamatTerbuka" class="v5-repo-meta" role="status">
     {{ status }}
     <span v-if="alamatTerbuka" class="block">{{ salin }}</span>
   </p>

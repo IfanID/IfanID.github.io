@@ -18,35 +18,24 @@ useSeoMeta({
 
 <template>
   <div class="max-w-4xl mx-auto">
-    <div class="mb-6 sm:mb-8">
-      <h1
-        class="text-[var(--text-primary)] font-['Poppins',sans-serif]"
-        style="font-size: clamp(28px, 5vw, 40px); line-height: 1.2; font-weight: 700"
-      >
-        {{ t('kontribusi.judul') }}
-      </h1>
-      <p class="text-[var(--text-secondary)] font-['Inter',sans-serif]" style="font-size: 16px">
-        {{ t('kontribusi.pengantar') }}
-      </p>
-    </div>
+    <JudulHalaman :judul="t('kontribusi.judul')" :deskripsi="t('kontribusi.pengantar')" />
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+    <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <a
         href="https://github.com/IfanID"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex flex-col gap-3 p-5 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-2xl hover:shadow-md hover:border-[var(--brand)] hover:scale-[1.02] transition-all text-left focus:outline-none"
-        style="box-shadow: 0 4px 12px 0 rgba(0,0,0,0.03)"
+        class="flex flex-col gap-3 rounded-2xl border border-[var(--divider)] bg-[var(--bg-surface)] p-5 text-left shadow-sm transition-[box-shadow,border-color] hover:border-[var(--brand)] hover:shadow-md"
       >
-        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center flex-shrink-0">
+        <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
           <Github class="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <h2 class="font-semibold text-[var(--text-primary)] mb-1 flex items-center gap-1">
+          <h2 class="mb-1 flex items-center gap-1 font-semibold text-[var(--text-primary)]">
             {{ t('kontribusi.githubJudul') }}
             <ArrowUpRight class="w-4 h-4 text-[var(--text-secondary)]" aria-hidden="true" />
           </h2>
-          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
             {{ t('kontribusi.githubKet') }}
           </p>
         </div>
@@ -54,17 +43,16 @@ useSeoMeta({
 
       <a
         href="mailto:routbase.app@gmail.com"
-        class="flex flex-col gap-3 p-5 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-2xl hover:shadow-md hover:border-[var(--brand)] hover:scale-[1.02] transition-all text-left focus:outline-none"
-        style="box-shadow: 0 4px 12px 0 rgba(0,0,0,0.03)"
+        class="flex flex-col gap-3 rounded-2xl border border-[var(--divider)] bg-[var(--bg-surface)] p-5 text-left shadow-sm transition-[box-shadow,border-color] hover:border-[var(--brand)] hover:shadow-md"
       >
-        <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center flex-shrink-0">
+        <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-500">
           <Mail class="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <h2 class="font-semibold text-[var(--text-primary)] mb-1">
+          <h2 class="mb-1 font-semibold text-[var(--text-primary)]">
             {{ t('kontribusi.surelJudul') }}
           </h2>
-          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
             {{ t('kontribusi.surelKet') }}
           </p>
         </div>
@@ -72,24 +60,23 @@ useSeoMeta({
 
       <NuxtLinkLocale
         to="/submit-guide/"
-        class="flex flex-col gap-3 p-5 bg-[var(--bg-surface)] border border-[var(--divider)] rounded-2xl hover:shadow-md hover:border-[var(--brand)] hover:scale-[1.02] transition-all text-left focus:outline-none"
-        style="box-shadow: 0 4px 12px 0 rgba(0,0,0,0.03)"
+        class="flex flex-col gap-3 rounded-2xl border border-[var(--divider)] bg-[var(--bg-surface)] p-5 text-left shadow-sm transition-[box-shadow,border-color] hover:border-[var(--brand)] hover:shadow-md"
       >
-        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center flex-shrink-0">
+        <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
           <FileText class="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <h2 class="font-semibold text-[var(--text-primary)] mb-1">
+          <h2 class="mb-1 font-semibold text-[var(--text-primary)]">
             {{ t('kontribusi.panduanJudul') }}
           </h2>
-          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
             {{ t('kontribusi.panduanKet') }}
           </p>
         </div>
       </NuxtLinkLocale>
     </div>
 
-    <p class="text-[var(--text-secondary)] font-['Inter',sans-serif] text-sm">
+    <p class="font-['Inter',sans-serif] text-sm text-[var(--text-secondary)]">
       {{ t('kontribusi.catatan') }}
     </p>
   </div>

@@ -65,6 +65,10 @@ html {
   --chip-bg: #EFF6FF;
   --divider: #E2E8F0;
   --focus-ring: #38BDF8;
+  /* Warna status repo dipakai sebagai teks di baris meta kartu, jadi nilainya
+     berbeda antara tema terang dan gelap supaya tetap terbaca. */
+  --repo-publik: #1F7A4D;
+  --repo-privat: #B26A00;
   --background: #FFFDFA;
   --foreground: #0F172A;
   --card: #FFFFFF;
@@ -123,6 +127,8 @@ html {
   --chip-bg: #1E293B;
   --divider: #1E293B;
   --focus-ring: #38BDF8;
+  --repo-publik: #4ADE80;
+  --repo-privat: #FBBF24;
   --background: #020617;
   --foreground: #F8FAFC;
   --card: #0F172A;
@@ -201,12 +207,39 @@ html {
   summary {
     cursor: pointer;
   }
+
+  /* Cincin fokus seragam untuk semua kontrol. :where() membuat bobotnya nol,
+     jadi komponen yang sengaja memakai outline sendiri tetap menang. */
+  :where(a, button, summary, [role="button"], input, select, textarea):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Tombol aksi utama untuk halaman info (dukung, kontribusi, galat). Halaman
+     rinci memakai .v5-primary, yang bentuknya sama tapi menempel pada kepala. */
+  .tombol-utama {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tombol-utama:hover { filter: brightness(.95); }
 }
 
 /* Long lists: off-screen cards skip layout/paint until scrolled near. */
 .list-item-cv {
   content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
+  contain-intrinsic-size: auto 150px;
 }
 
 /* Wide tables in guide/blog HTML scroll sideways instead of overflowing the page. */

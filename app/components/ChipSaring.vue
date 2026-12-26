@@ -8,7 +8,7 @@ defineEmits<{ (e: 'pilih'): void }>()
 <template>
   <button
     type="button"
-    class="px-4 py-2 rounded-xl transition-all font-['Inter',sans-serif]"
+    class="min-h-10 rounded-xl px-4 py-2 font-['Inter',sans-serif] text-sm transition-colors"
     :class="terpilih
       ? 'bg-[var(--brand)] text-white font-semibold'
       : 'bg-[var(--chip-bg)] text-[var(--text-primary)] hover:bg-[var(--brand)] hover:text-white'"

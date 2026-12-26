@@ -53,14 +53,9 @@ useSeoMeta({
       <h1>{{ proyek.nama }}</h1>
       <div class="v5-credits">
         <span>{{ barisJenis }}</span>
-      </div>
-      <p class="v5-summary">{{ teks(nookHalaman.ringkas) }}</p>
-
-      <div class="v5-tags">
-        <LencanaTanda :tag="teks(proyek.jenis)" warna="aplikasi" />
         <LencanaTanda :tag="t(`repo.${visibilitas}`)" :warna="visibilitas" />
       </div>
-
+      <p class="v5-summary">{{ teks(nookHalaman.ringkas) }}</p>
       <p class="v5-credits">{{ teks(nookHalaman.belumRilis) }}</p>
     </section>
 
@@ -159,15 +154,10 @@ useSeoMeta({
       </div>
     </section>
 
-    <section v-if="terkait.length" class="mb-6 sm:mb-8">
-      <h2
-        class="text-[var(--text-primary)] font-['Poppins',sans-serif] mb-4"
-        style="font-size: 24px; font-weight: 600"
-      >
-        {{ t('detail.lainnya') }}
-      </h2>
+    <section v-if="terkait.length" class="v5-more">
+      <h2>{{ t('detail.lainnya') }}</h2>
 
-      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         <KartuAplikasi
           v-for="item in terkait"
           :key="item.slug"

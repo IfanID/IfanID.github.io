@@ -19,17 +19,7 @@ useSeoMeta({
 
 <template>
   <div class="max-w-4xl mx-auto">
-    <div class="flex items-center gap-3 mb-4">
-      <h1
-        class="text-[var(--text-primary)] font-['Poppins',sans-serif]"
-        style="font-size: clamp(32px, 5vw, 40px); line-height: 1.2; font-weight: 600"
-      >
-        {{ t('faq.judul') }}
-      </h1>
-    </div>
-    <p class="text-[var(--text-secondary)] font-['Inter',sans-serif] mb-8" style="font-size: 16px">
-      {{ t('faq.pengantar') }}
-    </p>
+    <JudulHalaman :judul="t('faq.judul')" :deskripsi="t('faq.pengantar')" />
 
     <div class="space-y-3">
       <details

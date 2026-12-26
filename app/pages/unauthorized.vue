@@ -20,7 +20,7 @@ useSeoMeta({
 
     <h1
       class="text-[var(--text-primary)] font-['Poppins',sans-serif] mb-3"
-      style="font-size: clamp(28px, 5vw, 40px); line-height: 1.2; font-weight: 700"
+      style="font-size: clamp(30px, 5vw, 40px); line-height: 1.15; font-weight: 700"
     >
       {{ t('tanpaIzin.judul') }}
     </h1>
@@ -30,7 +30,7 @@ useSeoMeta({
 
     <NuxtLinkLocale
       to="/"
-      class="inline-flex items-center justify-center min-h-12 px-6 rounded-xl bg-[var(--brand)] text-white font-semibold font-['Inter',sans-serif] hover:brightness-95 transition-all"
+      class="tombol-utama"
     >
       {{ t('tanpaIzin.kembali') }}
     </NuxtLinkLocale>

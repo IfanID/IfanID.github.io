@@ -1,22 +1,33 @@
+/* Gaya halaman rinci (aplikasi, ekstensi, Rout Nook), mengikuti v5-detail
+ * Miyomi. Hanya kelas yang benar-benar dipakai proyek ini yang disimpan;
+ * aturan rating komunitas, meta rilis, migrasi, dan tangkapan dinamis Miyomi
+ * dibuang karena Rout tidak memakai datanya. */
+
 .v5-detail {
   color: var(--text-primary);
   overflow-wrap: anywhere;
   max-width: 64rem;
 }
-.v5-hero, .v5-about, .v5-detail .community-rating {
+.v5-detail > :last-child { margin-bottom: 0; }
+
+.v5-hero, .v5-about {
   background: var(--bg-surface);
   border: 1px solid var(--divider);
-  border-radius: 18px;
-  margin-bottom: 14px;
+  border-radius: 16px;
+  margin-bottom: 16px;
 }
+@media (min-width: 768px) {
+  .v5-hero, .v5-about { margin-bottom: 24px; }
+}
+
 .v5-hero {
-  --gutter: clamp(12px, 4vw, 28px);
+  --gutter: clamp(16px, 4vw, 28px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 9px;
-  padding: 20px var(--gutter) 14px;
+  gap: 12px;
+  padding: clamp(20px, 4vw, 30px) var(--gutter) clamp(18px, 3vw, 26px);
   background-image: radial-gradient(ellipse 280px 170px at 50% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent);
 }
 .v5-hero > * { max-width: 100%; }
@@ -32,44 +43,27 @@
   font: 700 clamp(1.65rem, 4vw, 2.25rem)/1.16 Poppins, sans-serif;
   letter-spacing: -.03em;
 }
-.v5-credits, .v5-tags, .v5-platforms, .v5-links, .v5-about ul[aria-label] {
+
+/* Baris meta di kepala: jenis atau aplikasi penerima, lalu lencana status
+ * repo. Sebelumnya keduanya dipisah ke dua baris lencana sampai mengulang. */
+.v5-credits {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
-}
-.v5-credits {
+  gap: 8px;
   font-size: .875rem;
   color: var(--text-secondary);
 }
-.v5-credits a { font-weight: 600; color: var(--text-primary); }
-.v5-fork {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 52px;
-  margin-block: 10px calc(-1 * var(--about-padding));
-  padding-block: 12px;
-  border-top: 1px solid var(--divider);
-  font-size: .9375rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-.v5-fork svg { flex: none; }
-.v5-fork-arrow { margin-inline-start: auto; color: var(--text-secondary); }
-a.v5-fork { color: color-mix(in srgb, var(--brand) 55%, var(--text-primary)); }
-a.v5-fork:hover span { text-decoration: underline; }
-.v5-hero [data-status] { color: var(--text-primary); }
-.v5-hero [data-status="dmca"] { background: #e91e631a; border-color: #e91e6370; color: #ae124a; }
-.dark .v5-hero [data-status="dmca"] { color: #ff8eb7; }
+
 .v5-hero .v5-summary {
   max-width: 65ch;
   color: var(--text-secondary);
-  font-size: .925rem;
+  font-size: .9375rem;
   line-height: 1.55;
 }
-.v5-tags [role="img"] svg { color: color-mix(in srgb, var(--text-primary) 20%, currentColor); }
+
+/* Tombol aksi utama di kepala: kode sumber, pasang otomatis. */
 .v5-hero .v5-primary, .v5-detail .v5-primary {
   display: flex;
   align-items: center;
@@ -86,40 +80,40 @@ a.v5-fork:hover span { text-decoration: underline; }
 }
 .v5-primary:hover { filter: brightness(.94); }
 .v5-primary svg, .v5-links svg { flex-shrink: 0; }
-.v5-release:empty { display: none; }
-.v5-release > div > div {
-  padding: 2px 5px;
-  background: none;
-  border: 0;
-  gap: 4px;
-}
-.v5-release svg, .v5-links svg, .v5-about li svg {
-  color: color-mix(in srgb, var(--brand) 70%, var(--text-primary));
-  flex-shrink: 0;
-}
-.v5-hero .v5-links {
-  width: min(100%, 28rem);
-  gap: 7px;
-}
-.v5-links a, .v5-about ul[aria-label] li {
-  display: inline-flex;
-  justify-content: center;
+
+/* Baris asal proyek (turunan dari siapa). Di kepala ia baris tipis di dasar
+ * kartu; di dalam kartu Tentang ia menempel ke tepi bawah kartunya. */
+.v5-fork {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: .8125rem;
+  gap: 9px;
+  font-size: .9375rem;
   font-weight: 600;
+  color: var(--text-secondary);
 }
-.v5-links a {
-  flex: 1 1 5.2rem;
-  min-height: 44px;
-  padding-inline: 5px;
-  border: 1px solid var(--divider);
-  border-radius: 12px;
-  background: var(--chip-bg);
+.v5-fork svg { flex: none; }
+.v5-hero .v5-fork {
+  width: min(100%, 28rem);
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
 }
-.v5-links a:hover, .v5-credits a:hover { text-decoration: underline; }
-.v5-about { --about-padding: clamp(15px, 3vw, 26px); padding: var(--about-padding); }
-.v5-about h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.v5-about .v5-fork {
+  margin-block: 12px calc(-1 * var(--about-padding));
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+a.v5-fork { color: color-mix(in srgb, var(--brand) 55%, var(--text-primary)); }
+a.v5-fork:hover span { text-decoration: underline; }
+
+/* Kartu isi halaman rinci. */
+.v5-about { --about-padding: clamp(16px, 3vw, 26px); padding: var(--about-padding); }
+.v5-about h2, .v5-more h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin-bottom: 12px;
+}
 .v5-about .theme-prose {
   display: flow-root;
   color: var(--text-secondary);
@@ -128,58 +122,31 @@ a.v5-fork:hover span { text-decoration: underline; }
 }
 .v5-about .theme-prose > :first-child { margin-top: 0; }
 .v5-about .theme-prose > :last-child { margin-bottom: 0; }
-.v5-overview[data-collapsed="true"] .v5-excerpt {
-  max-height: calc(4 * .9375rem * 1.65);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, black 48%, transparent 99%);
-  mask-image: linear-gradient(to bottom, black 48%, transparent 99%);
-}
-.v5-disclosure {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 44px;
-  border-radius: 9px;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-.v5-disclosure[aria-expanded="false"] {
-  position: relative;
-  margin-top: -24px;
-}
-.v5-disclosure[aria-expanded="true"] svg { transform: rotate(180deg); }
-.v5-disclosure:hover { color: var(--brand); }
-.v5-disclosure:focus-visible, .v5-links a:focus-visible, a.v5-fork:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-.v5-tags > span:not([role]) > span { color: color-mix(in srgb, currentColor 72%, black); }
-.v5-detail .list-item-cv { content-visibility: visible; }
 .v5-about .theme-prose > p + p { margin-top: 1em; }
-.v5-about ul[aria-label] { justify-content: flex-start; gap: 8px 14px; border-top: 1px solid var(--divider); margin-top: 12px; padding-top: 12px; }
-.v5-about ul[aria-label] li { font-weight: 500; color: var(--text-secondary); }
-@media (min-width: 768px) {
-  .v5-detail .community-rating { padding-inline: 26px; }
-  .v5-hero { padding-top: 28px; gap: 12px; }
+
+/* Daftar modul ekstensi: nama tebal, keterangan di bawahnya. */
+.v5-modul { display: grid; gap: 12px; }
+.v5-modul li {
+  display: grid;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: .9375rem;
+  line-height: 1.55;
 }
+.v5-modul strong { color: var(--text-primary); font-weight: 600; }
+
 @media (max-width: 480px) {
-  .v5-detail > div > h2 { font-size: 19px !important; }
   .v5-hero .v5-summary { font-size: .875rem; }
-  .v5-links a { font-size: .78rem; }
-}
-@media (max-width: 355px) {
-  .v5-hero .v5-links { gap: 4px; }
-  .v5-links a { flex-basis: 4.9rem; font-size: .75rem; padding-inline: 3px; gap: 3px; }
 }
 
-/* Galeri tangkapan layar, mengikuti AppScreenshots Miyomi. Rout hanya
- * menyimpan satu tangkapan, jadi bingkainya satu dan gambarnya dibuka di tab
- * baru, bukan lewat penampil penuh layar. */
+/* Galeri tangkapan layar Rout Nook, mengikuti AppScreenshots Miyomi. Rout
+ * hanya menyimpan satu tangkapan, jadi bingkainya satu dan gambarnya dibuka
+ * di tab baru, bukan lewat penampil penuh layar. */
 .app-shots {
   display: flex;
   justify-content: center;
   gap: clamp(7px, 2.4vw, 16px);
-  margin: 18px auto;
+  margin: 16px auto;
 }
 .app-shots a {
   flex: 0 1 148px;
@@ -187,7 +154,7 @@ a.v5-fork:hover span { text-decoration: underline; }
   aspect-ratio: 9 / 20;
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--bg-surface);
   border: 1px solid var(--divider);
 }
@@ -195,43 +162,13 @@ a.v5-fork:hover span { text-decoration: underline; }
 .app-shots a:hover { border-color: var(--brand-strong); }
 .app-shots a:focus-visible { outline: 3px solid var(--brand-strong); outline-offset: 2px; }
 
-.v5-extension .v5-repo-meta {
-  width: min(100%, 28rem);
-  color: var(--text-secondary);
-  font-size: .8125rem;
-  margin-top: 3px;
-}
-.v5-language, .v5-reported, .v5-repo-meta summary, .v5-update-info a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-}
-.v5-language { font-size: .875rem; }
-.v5-reported { padding-block: 7px; }
-.v5-repo-meta summary, .v5-update-info a { min-height: 44px; cursor: pointer; }
-.v5-repo-meta summary { list-style: none; }
-.v5-repo-meta summary::-webkit-details-marker { display: none; }
-.v5-repo-meta details[open] summary svg:last-child { transform: rotate(180deg); }
-.v5-repo-meta time { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
-.v5-repo-meta summary:hover, .v5-update-info a:hover { color: var(--text-primary); }
-.v5-update-info {
-  border-radius: 12px;
-  padding: 12px 14px 0;
-  background: var(--bg-elev-1);
-  line-height: 1.55;
-}
-.v5-update-info p { margin-bottom: 6px; color: var(--text-primary); }
-.v5-update-info a { font-weight: 600; color: color-mix(in srgb, var(--brand) 60%, var(--text-primary)); }
-.v5-repo-meta :focus-visible { outline: 2px solid var(--brand); border-radius: 8px; }
-
-/* Extension actions wrap in pairs, with a full-width last action on odd rows. */
+/* Blok pasang repo ekstensi: dua tombol bersanding. */
 .v5-install {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 10px;
   width: min(100%, 30rem);
-  margin: 3px auto;
+  margin-top: 4px;
 }
 .v5-extension .v5-install button {
   display: flex;
@@ -250,53 +187,59 @@ a.v5-fork:hover span { text-decoration: underline; }
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-@media (max-width: 365px) {
-  .v5-extension .v5-install button { font-size: .85rem; gap: 5px; padding-inline: 5px; }
-}
 .v5-secondary {
   color: var(--text-primary);
   background: color-mix(in srgb, var(--brand) 10%, var(--chip-bg));
 }
 .v5-secondary:hover { background: color-mix(in srgb, var(--brand) 18%, var(--chip-bg)); }
+
+/* Kalimat cara memasang dan status salin. */
+.v5-extension .v5-repo-meta {
+  width: min(100%, 30rem);
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+/* Kumpulan tautan. Di kartu Tentang (Rout Nook) mereka tombol berbingkai;
+ * di kepala ekstensi mereka baris tautan biasa tepat di bawah garis pemisah. */
+.v5-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.v5-hero .v5-links { width: min(100%, 28rem); }
+.v5-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 5.2rem;
+  min-height: 44px;
+  padding-inline: 5px;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  background: var(--chip-bg);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.v5-links a:hover { text-decoration: underline; }
 .v5-extension .v5-links {
-  width: calc(100% + 2 * var(--gutter));
-  max-width: none;
-  margin: 4px 0 -10px;
-  padding: 4px var(--gutter) 0;
-  gap: 0 clamp(5px, 2vw, 20px);
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 14px;
   border-top: 1px solid var(--divider);
 }
 .v5-extension .v5-links a {
   flex: 0 1 auto;
+  padding-inline: 6px;
   border: 0;
   background: none;
-  padding-inline: 4px;
 }
-.v5-migration { width: min(100%, 28rem); margin-top: 6px; }
-.v5-migration > a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  text-align: start;
-  border-radius: 15px;
-  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--divider));
-  background: linear-gradient(110deg, color-mix(in srgb, var(--brand) 15%, transparent), color-mix(in srgb, var(--brand) 5%, transparent));
-}
-.v5-migration > a:hover { border-color: var(--brand); }
-.v5-migration img { flex: none; border-radius: 11px; object-fit: contain; }
-.v5-migration small, .v5-migration > a > svg {
-  color: color-mix(in srgb, var(--brand) 45%, var(--text-primary));
-}
-.v5-migration small { display: block; font-size: .8rem; font-weight: 500; }
-.v5-migration > a > span { min-width: 0; overflow-wrap: anywhere; }
-.v5-migration strong { font-size: 1.05rem; }
-.v5-migration > a > svg { flex: none; margin-inline-start: auto; }
-.v5-migration summary { cursor: pointer; padding: 12px; font-size: .875rem; color: var(--text-secondary); }
-.v5-migration a:focus-visible, .v5-install button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
+
 @media (min-width: 768px) {
   .v5-install[data-count="3"] { width: min(100%, 36rem); }
   .v5-install[data-count="4"] { width: min(100%, 44rem); }

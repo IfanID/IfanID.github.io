@@ -10,10 +10,10 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="flex items-center border border-[var(--divider)] rounded-lg overflow-hidden bg-[var(--bg-surface)]">
+  <div class="flex items-center overflow-hidden rounded-xl border border-[var(--divider)] bg-[var(--bg-surface)]">
     <button
       type="button"
-      class="p-2 transition-colors focus-visible:outline-none"
+      class="flex h-11 w-11 items-center justify-center transition-colors"
       :class="tampilan === 'grid'
         ? 'text-[var(--brand)] bg-[var(--chip-bg)]'
         : 'text-[var(--text-secondary)] hover:text-[var(--brand)] hover:bg-[var(--chip-bg)]'"
@@ -26,7 +26,7 @@ const { t } = useI18n()
     <div class="w-px h-4 bg-[var(--divider)]"></div>
     <button
       type="button"
-      class="p-2 transition-colors focus-visible:outline-none"
+      class="flex h-11 w-11 items-center justify-center transition-colors"
       :class="tampilan === 'baris'
         ? 'text-[var(--brand)] bg-[var(--chip-bg)]'
         : 'text-[var(--text-secondary)] hover:text-[var(--brand)] hover:bg-[var(--chip-bg)]'"

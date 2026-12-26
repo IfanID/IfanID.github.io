@@ -4,12 +4,14 @@ import { bagianProyek, proyekBagian, proyekSlug, repoVisibilitas, type Proyek } 
 import { ekstensiHalaman, type HalamanEkstensi } from '~/data/ekstensi'
 
 /* Badan halaman repo ekstensi, mengikuti ExtensionDetailPage Miyomi:
- * jalan kembali, kepala dengan ikon dan nama, lalu blok pasang, bagian
- * "Tentang", daftar modul, dan tautan. Dipakai rute /extensions/<slug>/.
+ * jalan kembali, kepala dengan ikon dan nama, blok pasang, lalu daftar modul
+ * dan tautan. Dipakai rute /extensions/<slug>/.
  *
  * Nilai Miyomi yang butuh server (rating, status pembaruan, aplikasi serasi
  * otomatis) tidak dipakai; yang ditampilkan hanya data yang benar-benar ada
- * di Rout: jenis, jumlah modul, aplikasi penerima, dan tautan. */
+ * di Rout. Ringkasannya hanya ditulis sekali di kepala, jadi kartu modul tidak
+ * mengulanginya lagi dan baris fakta di bawah dihapus karena isinya sudah
+ * tampil di baris meta dan judul kartu. */
 const props = defineProps<{ slug: string }>()
 
 const { t } = useI18n()
@@ -43,11 +45,14 @@ const terkait = computed(() =>
 )
 
 const labelBagian = computed(() => t(`bagian.${proyek.bagian}`))
+
+/* Jenis repo ditulis sekali sebagai "Repo ekstensi · aplikasi penerima". */
+const barisJenis = computed(() => `${t('detail.repoEkstensi')} · ${teks(pasang.aplikasi)}`)
 </script>
 
 <template>
   <div class="v5-detail max-w-7xl mx-auto">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-3 sm:mb-6">
+    <div class="mb-4 sm:mb-6">
       <TombolKembali
         v-if="bagian"
         :to="bagian.halaman"
@@ -66,15 +71,10 @@ const labelBagian = computed(() => t(`bagian.${proyek.bagian}`))
       />
       <h1>{{ proyek.nama }}</h1>
       <div class="v5-credits">
-        <span>{{ teks(proyek.jenis) }}</span>
-      </div>
-      <p class="v5-summary">{{ teks(halaman.ringkas) }}</p>
-
-      <div class="v5-tags">
-        <LencanaTanda :tag="teks(proyek.jenis)" warna="ekstensi" />
-        <LencanaTanda :tag="teks(pasang.aplikasi)" warna="bahasa" />
+        <span>{{ barisJenis }}</span>
         <LencanaTanda :tag="t(`repo.${visibilitas}`)" :warna="visibilitas" />
       </div>
+      <p class="v5-summary">{{ teks(halaman.ringkas) }}</p>
 
       <BlokPasang
         :salin="pasang.salin"
@@ -91,33 +91,19 @@ const labelBagian = computed(() => t(`bagian.${proyek.bagian}`))
     </section>
 
     <section class="v5-about">
-      <h2>{{ teks(halaman.modulJudul) }}</h2>
+      <h2>{{ teks(halaman.modulJudul) }} ({{ halaman.modul.length }})</h2>
 
-      <div class="theme-prose">
-        <p>{{ teks(halaman.ringkas) }}</p>
-        <ul class="list-disc pl-5 space-y-1">
-          <li v-for="modul in halaman.modul" :key="modul.nama">
-            <strong>{{ modul.nama }}</strong>. {{ teks(modul.keterangan) }}
-          </li>
-        </ul>
-      </div>
-
-      <ul aria-label="Fakta">
-        <li>{{ t('saring.jenis') }}: {{ teks(proyek.jenis) }}</li>
-        <li>{{ t('detail.modul') }}: {{ halaman.modul.length }}</li>
-        <li>{{ t('saring.aplikasi') }}: {{ teks(pasang.aplikasi) }}</li>
+      <ul class="v5-modul">
+        <li v-for="modul in halaman.modul" :key="modul.nama">
+          <strong>{{ modul.nama }}</strong>
+          <span>{{ teks(modul.keterangan) }}</span>
+        </li>
       </ul>
     </section>
 
-    <section v-if="terkait.length" class="mb-6 sm:mb-8">
-      <h2
-        class="text-[var(--text-primary)] font-['Poppins',sans-serif] mb-4"
-        style="font-size: 24px; font-weight: 600"
-      >
-        {{ t('detail.lainnya') }}
-      </h2>
-
-      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+    <section v-if="terkait.length" class="v5-more">
+      <h2>{{ t('detail.lainnya') }}</h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         <KartuEkstensi
           v-for="item in terkait"
           :key="item.slug"
