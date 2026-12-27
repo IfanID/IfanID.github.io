@@ -141,6 +141,14 @@ export const nookHalaman = {
     {
       id: 'Menarik layar untuk menyegarkan detail judul memaksa pemeriksaan ulang tanpa memakai hasil lama. Hasil lama tetap ditampilkan selagi pemeriksaan baru berjalan.',
       en: 'Pulling the title page to refresh forces a fresh lookup without the old result. The previous result stays visible while the new lookup runs.'
+    },
+    {
+      id: 'Membuka detail judul ikut menyegarkan daftar bab sumber judul itu sendiri di latar selama fitur ini menyala, jadi bab baru dari sumber sendiri langsung muncul tanpa tarik-refresh. Baris sumber lain hanya tampil bila nomornya benar-benar lebih tinggi daripada bab terbaru sumber sendiri. Tarik-refresh manual tetap memperbarui penulis, genre, dan deskripsi sekaligus memeriksa ulang sumber lain.',
+      en: "Opening a title also refreshes that title's own source chapter list in the background while the feature is on, so new chapters from its own source appear without pulling to refresh. A row for another source only appears if its number is truly higher than the newest chapter on the title's own source. Pulling to refresh still updates author, genres, and description, and re-checks the other sources."
+    },
+    {
+      id: 'Saat pemeriksaan berjalan lebih dari sekitar setengah detik, di ujung kanan baris jumlah bab muncul indikator ringkas "Memeriksa bab baru…" dengan spinner kecil; hasil cache atau pemeriksaan cepat tidak sempat menampilkannya. Baris hasil di atas daftar bab muncul dan menyusut dengan animasi mulus, jadi daftar bab tidak meloncat.',
+      en: 'When the lookup runs for more than about half a second, a compact "Checking new chapters…" indicator with a small spinner appears at the right end of the chapter-count row; a cached or fast result never gets to show it. The result row above the chapter list expands and collapses with a smooth animation, so the chapter list does not jump.'
     }
   ] as Teks[],
   infoBabContoh: {
