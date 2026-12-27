@@ -60,6 +60,10 @@ export const nookHalaman = {
       en: 'Cross-source reading marker — when you read a comic from another source whose title is in your library, the next chapter is marked with the library source icon and your last saved page. Page position is copied to every copy of that title, while reading status and history stay on the library entry, so Continue always resumes the same chapter and page. Chapters in other sources are not ticked as read, and their progress shows only through the marker. A Normal read button unlinks that entry.'
     },
     {
+      id: 'Info bab baru dari sumber lain — bab yang ditemukan lebih baru di sumber lain tampil sebagai baris di atas daftar bab, dan bisa langsung diketuk untuk dibuka. Rinciannya ada di bagian di bawah.',
+      en: "Newer chapters from other sources — a chapter found to be newer on another source appears as a row above the chapter list, tappable to open it directly. The details are in the section below."
+    },
+    {
       id: 'Badge sumber di luar Pustaka — judul di layar buka sumber dan pencarian yang sudah ada di Pustaka ditandai ikon sumber penyimpannya; judul yang masuk entri gabungan cukup memakai ikon gabungan.',
       en: 'Source badges outside the library — titles on the source browse and search screens that are already in your library are marked with the storing source icon; titles in a merged entry use just the merged icon.'
     }
@@ -113,6 +117,60 @@ export const nookHalaman = {
       en: 'Local backups — kept on the device.'
     }
   ] as Teks[],
+
+  /* Bagian khusus fitur info bab baru. Daftar fitur di atas sengaja hanya
+   * menyebut sekilas supaya tidak mengulang isi; detail alurnya ditulis di sini. */
+  infoBabJudul: {
+    id: 'Info bab baru dari sumber lain',
+    en: 'Newer chapters from other sources'
+  },
+  infoBabIsi: {
+    id: 'Rout Nook bisa mencari judul yang sedang dibuka di sumber lain yang terpasang, lalu menampilkan bab terbaru dari sana sebagai baris tersendiri tepat di atas daftar bab. Pencariannya hanya membaca daftar bab judul itu di sumber lain: tidak ada halaman yang diunduh dan tidak ada yang ditulis ke Pustaka.',
+    en: "Rout Nook can look up the title you are reading on your other installed sources, then show the newest chapter found there as its own row just above the chapter list. The lookup only reads that title's chapter list on the other source: no pages are downloaded and nothing is written to the library."
+  },
+  infoBabLangkahJudul: { id: 'Cara memakainya', en: 'How to use it' },
+  infoBabLangkah: [
+    {
+      id: 'Buka judul dari Pustaka dan lihat tepat di atas daftar bab. Kalau judul yang sama di sumber lain punya bab yang nomornya lebih tinggi, muncul baris seperti "Bab 45 tersedia di <nama sumber>".',
+      en: 'Open a title from your library and look just above the chapter list. If the same title on another source has a chapter with a higher number, a row appears, such as "Chapter 45 is available on <source name>".'
+    },
+    {
+      id: 'Ketuk barisnya untuk membuka bab itu langsung di pembaca, dari sumber tempat bab itu ditemukan. Kalau babnya sudah tamat dibaca, sisi kanan baris diberi tanda centang. Kalau baru sebagian, tertulis halaman terakhir yang terbaca, misalnya "Halaman: 12".',
+      en: 'Tap the row to open that chapter straight in the reader, from the source where it was found. If the chapter has been read to the end, a check mark appears on the right of the row. If it is only partly read, the last page read is shown, for example "Page: 12".'
+    },
+    {
+      id: 'Menarik layar untuk menyegarkan detail judul memaksa pemeriksaan ulang tanpa memakai hasil lama. Hasil lama tetap ditampilkan selagi pemeriksaan baru berjalan.',
+      en: 'Pulling the title page to refresh forces a fresh lookup without the old result. The previous result stays visible while the new lookup runs.'
+    }
+  ] as Teks[],
+  infoBabContoh: {
+    id: 'Contoh: entri judul di Pustaka baru sampai Bab 40, sedangkan sumber lain sudah punya Bab 45. Di layar detail judul itu muncul "Bab 45 tersedia di <nama sumber>". Setelah Bab 45 dibaca dari baris tersebut, riwayatnya tercatat di Riwayat atas nama entri Pustaka itu, bukan sebagai entri terpisah. Begitu entri Pustaka juga punya Bab 45, tanda sudah dibaca diserap ke bab Pustaka dan baris info itu hilang sendiri.',
+    en: 'Example: a library entry only reaches Chapter 40, while another source already has Chapter 45. On that title page a row reads "Chapter 45 is available on <source name>". After you read Chapter 45 from that row, History records it under that library entry, not as a separate entry. Once the library entry also has Chapter 45, the read mark is absorbed into the library chapter and the info row disappears on its own.'
+  },
+  infoBabCatatanJudul: { id: 'Yang perlu diketahui', en: 'Things to know' },
+  infoBabCatatan: [
+    {
+      id: 'Riwayat dan tanda terbaca mengikuti entri Pustaka: bacaan dari baris itu tercatat atas nama entri Pustaka, dan begitu bab bernomor sama menyusul di entri Pustaka, tanda sudah dibaca diserap ke bab Pustaka itu.',
+      en: 'History and the read mark follow the library entry: reading from that row is recorded under the library entry, and once the same-numbered chapter arrives on the library entry, the read mark is absorbed into that library chapter.'
+    },
+    {
+      id: 'Hasil pemeriksaan disimpan selama 12 jam supaya membuka detail judul lagi tidak menunggu. Baris yang sudah tampil diperiksa ulang setelah 5 menit, dan hasil kosong diperiksa ulang setelah 2 menit supaya bab baru tidak lama tertahan. Bila semua sumber gagal diakses, baris lama tetap ditampilkan.',
+      en: 'The lookup result is kept for 12 hours so reopening the title page does not wait again. A row already shown is re-checked after 5 minutes, and an empty result is re-checked after 2 minutes so a new chapter is not held back long. If every source fails to load, the previous row stays on screen.'
+    },
+    {
+      id: 'Barisnya hilang sendiri begitu entri Pustaka punya bab bernomor sama atau lebih tinggi. Sumber milik entri itu sendiri tidak ikut diperiksa.',
+      en: "The row disappears on its own once the library entry has the same-numbered chapter or higher. The entry's own source is not checked."
+    },
+    {
+      id: 'Mode "Baca normal" untuk entri itu juga menyembunyikan baris ini, karena babnya tidak dialihkan ke entri Pustaka.',
+      en: "The entry's \"Normal read\" mode hides this row too, because its chapters are not redirected to the library entry."
+    },
+    {
+      id: 'Bisa dimatikan atau dibatasi di Pengaturan > Pustaka, grup "Info bab baru dari sumber lain": switch "Periksa sumber lain" dan pilihan "Sumber yang diperiksa". Bila daftar sumbernya dibiarkan kosong, semua sumber terpasang yang diperiksa.',
+      en: 'You can turn it off or limit it in Settings > Library, under "New chapters from other sources": the "Check other sources" switch and the "Sources to check" list. If the source list is left empty, every installed source is checked.'
+    }
+  ] as Teks[],
+
   cadanganJudul: {
     id: 'Cadangan ke Google Drive',
     en: 'Google Drive backup'

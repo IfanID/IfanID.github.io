@@ -115,6 +115,32 @@ useSeoMeta({
       </div>
     </section>
 
+    <!-- Bagian khusus satu fitur: alur, langkah, contoh, dan catatannya ditulis
+         utuh, bukan digantung pada satu butir daftar fitur di atas. -->
+    <section class="v5-about">
+      <h2>{{ teks(nookHalaman.infoBabJudul) }}</h2>
+      <div class="theme-prose">
+        <p>{{ teks(nookHalaman.infoBabIsi) }}</p>
+        <h3 class="text-[var(--text-primary)] font-semibold mt-4">
+          {{ teks(nookHalaman.infoBabLangkahJudul) }}
+        </h3>
+        <ol class="list-decimal ps-5 space-y-1 mt-2">
+          <li v-for="(butir, urut) in nookHalaman.infoBabLangkah" :key="urut">
+            {{ teks(butir) }}
+          </li>
+        </ol>
+        <p class="mt-4">{{ teks(nookHalaman.infoBabContoh) }}</p>
+        <h3 class="text-[var(--text-primary)] font-semibold mt-4">
+          {{ teks(nookHalaman.infoBabCatatanJudul) }}
+        </h3>
+        <ul class="list-disc ps-5 space-y-1 mt-2">
+          <li v-for="(butir, urut) in nookHalaman.infoBabCatatan" :key="urut">
+            {{ teks(butir) }}
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="v5-about">
       <h2>{{ teks(nookHalaman.cadanganJudul) }}</h2>
       <div class="theme-prose">

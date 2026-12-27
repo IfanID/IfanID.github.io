@@ -36,5 +36,6 @@ peramban. Rincian arsitektur, peta URL, dan aturan penyuntingan ada di `AGENTS.m
 - Halaman daftar aplikasi dan ekstensi punya cari, saring, urut, dan tampilan grid/baris.
 - Setiap halaman tersedia dalam dua bahasa: Indonesia dan Inggris (`/en/`).
 - Ikon Rout Ext di halaman ekstensi diperbarui.
-- Halaman Rout Nook mencantumkan badge sumber, penanda bacaan antar-sumber, dan fitur hasil
-  port Komikku/TachiyomiSY yang dilipat seperti blok Mihon.
+- Halaman Rout Nook mencantumkan badge sumber, penanda bacaan antar-sumber, bagian khusus
+  "Info bab baru dari sumber lain" dengan alur, contoh, riwayat, cache, dan setelannya, serta
+  fitur hasil port Komikku/TachiyomiSY yang dilipat seperti blok Mihon.
