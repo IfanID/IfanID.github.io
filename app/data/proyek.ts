@@ -704,7 +704,7 @@ export const daftarProyek: Proyek[] = [
     nama: 'Rout Air',
     slug: 'rout-air',
     jenis: { id: 'Aplikasi Android', en: 'Android app' },
-    bahasa: 'Kotlin',
+    bahasa: 'Kotlin + Rust',
     keterangan: {
       id: 'Perekam layar bergaya OBS Studio: adegan multi-sumber, mixer audio, siaran RTMP, dan kamera dari HP lain.',
       en: 'An OBS Studio-style screen recorder: multi-source scenes, an audio mixer, RTMP streaming, and a camera fed from another phone.'
@@ -712,8 +712,8 @@ export const daftarProyek: Proyek[] = [
     halaman: '/software/rout-air/',
     repo: null,
     tentang: {
-      id: 'Perekam layar Android yang disusun seperti OBS Studio, dengan antarmuka Jetpack Compose dan Material You. Adegan bisa memuat beberapa sumber sekaligus (layar, gambar, teks, warna, media, peramban, slide show, kamera, dan audio), lengkap dengan posisi, skala, rotasi, dan crop. Rekaman disimpan sebagai MP4 H.264 dengan audio AAC, dan live RTMP memakai encoder yang sama, jadi merekam dan menyiarkan bisa berjalan bersamaan. Audio ditangani mixer bergaya OBS dengan audio internal, mikrofon, dan kanal per aplikasi. Sumber kamera datang dari aplikasi RoutAirCam di HP kedua lewat Wi-Fi lokal, karena Rout Air sendiri tidak memakai kamera perangkat.',
-      en: 'An Android screen recorder laid out like OBS Studio, with a Jetpack Compose and Material You interface. A scene can hold several sources at once (screen, image, text, colour, media, browser, slide show, camera, and audio), with position, scale, rotation, and crop. Recordings are saved as MP4 H.264 with AAC audio, and live RTMP uses the same encoder, so recording and streaming can run together. Audio runs through an OBS-style mixer with internal audio, a microphone, and per-app channels. The camera source comes from the RoutAirCam app on a second phone over the local network, since Rout Air itself does not use the device camera.'
+      id: 'Perekam layar Android yang disusun seperti OBS Studio, dengan antarmuka Jetpack Compose dan Material You. Adegan bisa memuat beberapa sumber sekaligus (layar, gambar, teks, warna, media, peramban, slide show, kamera, dan audio), lengkap dengan posisi, skala, rotasi, dan crop. Rekaman disimpan sebagai MP4 H.264 dengan audio AAC, dan live RTMP memakai encoder yang sama, jadi merekam dan menyiarkan bisa berjalan bersamaan. Audio ditangani mixer bergaya OBS dengan audio internal, mikrofon, dan kanal per aplikasi. Sumber kamera datang dari aplikasi RoutAirCam di HP kedua lewat Wi-Fi lokal, karena Rout Air sendiri tidak memakai kamera perangkat. Bagian logika inti—geometri dan transformasi adegan, mixer/meter/filter audio, transisi, kebijakan dan format media, serta obrolan YouTube—berjalan di Rust lewat JNI untuk menekan pemakaian RAM dan mempercepat jalur rekam serta siaran. Komponen yang melekat pada Android seperti MediaProjection, MediaCodec, MediaMuxer, AudioRecord, dan soket RTMP tetap Kotlin.',
+      en: 'An Android screen recorder laid out like OBS Studio, with a Jetpack Compose and Material You interface. A scene can hold several sources at once (screen, image, text, colour, media, browser, slide show, camera, and audio), with position, scale, rotation, and crop. Recordings are saved as MP4 H.264 with AAC audio, and live RTMP uses the same encoder, so recording and streaming can run together. Audio runs through an OBS-style mixer with internal audio, a microphone, and per-app channels. The camera source comes from the RoutAirCam app on a second phone over the local network, since Rout Air itself does not use the device camera. Parts of the core logic—scene geometry and transforms, the audio mixer, meters, and filters, transitions, media policy and formats, and YouTube chat—run in Rust through JNI to reduce memory use and speed up the recording and streaming paths. Android-specific parts such as MediaProjection, MediaCodec, MediaMuxer, AudioRecord, and RTMP sockets stay in Kotlin.'
     },
     fitur: [
       {
@@ -786,6 +786,23 @@ export const daftarProyek: Proyek[] = [
           {
             id: 'Hanya video yang didukung; audio dari sumber kamera belum ada.',
             en: 'Only video is supported; audio from the camera source is not there yet.'
+          }
+        ]
+      },
+      {
+        judul: { id: 'Inti Rust', en: 'Rust core' },
+        butir: [
+          {
+            id: 'Logika inti yang dipindahkan berjalan di Rust lewat JNI sebagai jalur tunggal, bukan cadangan: implementasi Kotlin lamanya sudah dihapus.',
+            en: 'Ported core logic runs in Rust through JNI as the single path, not a fallback: the old Kotlin implementation has been removed.'
+          },
+          {
+            id: 'Bila pustaka native gagal dimuat, aplikasi memberi tahu lewat notifikasi alih-alih diam-diam kembali ke Kotlin.',
+            en: 'If the native library fails to load, the app reports it with a notification instead of silently falling back to Kotlin.'
+          },
+          {
+            id: 'Tujuan pemindahan: menekan pemakaian RAM dan mempercepat jalur rekam serta siaran; komponen khas Android seperti MediaProjection, MediaCodec, MediaMuxer, AudioRecord, dan soket RTMP tetap Kotlin.',
+            en: 'The move aims to reduce memory use and speed up recording and streaming; Android-specific parts such as MediaProjection, MediaCodec, MediaMuxer, AudioRecord, and RTMP sockets stay in Kotlin.'
           }
         ]
       },
