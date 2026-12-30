@@ -324,6 +324,25 @@ export const daftarProyek: Proyek[] = [
       id: 'Klien Telegram pihak ketiga untuk Android, turunan dari Nekogram. Aplikasinya memakai API dan protokol MTProto resmi Telegram, dan repo ini memuat kode aplikasi beserta panduan kompilasi serta pengaturan lokalisasinya. Paket rilisnya com.rout.gram dan paket debug-nya com.rout.gram.dev, jadi Rout Gram bisa dipasang berdampingan dengan Telegram biasa.',
       en: "A third-party Telegram client for Android, forked from Nekogram. The app uses Telegram's official API and MTProto protocol, and this repo holds the app code together with its build guide and localisation setup. The release package is com.rout.gram and the debug package is com.rout.gram.dev, so Rout Gram can be installed next to regular Telegram."
     },
+    fitur: [
+      {
+        judul: { id: 'Handoff ke Rout-Harbor', en: 'Handoff to Rout-Harbor' },
+        butir: [
+          {
+            id: 'Berkas Telegram diserahkan lewat content:// supaya Rout-Harbor bisa mengunduhnya, tanpa memunculkan progress unduhan kedua di chat.',
+            en: 'Telegram files are handed over through content:// so Rout-Harbor can download them, without a second download progress showing in chat.'
+          },
+          {
+            id: 'Byte dialirkan sesuai posisi baca, prefetch dibatasi satu chunk di depan, dan permintaan chunk yang macet dipulihkan otomatis tanpa pause lalu resume.',
+            en: 'Bytes flow according to the read position, prefetch is limited to one chunk ahead, and stalled chunk requests recover automatically without pause and resume.'
+          },
+          {
+            id: 'Log handoff ditulis ke Documents/Rout/.log/RoutGram/routgram-handoff.log dan berkas lama digeser menjadi .old.log.',
+            en: 'The handoff log is written to Documents/Rout/.log/RoutGram/routgram-handoff.log and older files are rotated to .old.log.'
+          }
+        ]
+      }
+    ],
     dasar: { id: 'Nekogram', en: 'Nekogram' },
     ikon: '/ikon/rout-gram.png',
     bagian: 'aplikasi'
